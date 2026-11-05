@@ -20,6 +20,7 @@ import '../../core/widgets/page_header.dart';
 import '../../core/widgets/switch_row.dart';
 import '../../domain/models/app_settings.dart';
 import '../../domain/models/time_format.dart';
+import '../../domain/models/update_channel.dart';
 import '../../l10n/app_localizations.dart';
 import '../reminders/reminder_permission.dart';
 import '../updates/update_sheet.dart';
@@ -75,6 +76,25 @@ class SettingsScreen extends ConsumerWidget {
         talker.handle(error, stack, 'Manual update check failed');
         messenger.showSnackBar(SnackBar(content: Text(failed)));
       }
+    }
+
+    Future<void> switchUpdateChannel(UpdateChannel channel) async {
+      final messenger = ScaffoldMessenger.of(context);
+      final failed = l.updateCheckFailed;
+
+      try {
+        await ref.read(updatesControllerProvider.notifier).switchChannel(channel);
+      } on Exception catch (error, stack) {
+        talker.handle(error, stack, 'Update check after channel switch failed');
+        messenger.showSnackBar(SnackBar(content: Text(failed)));
+      }
+    }
+
+    String updateChannelLabel(UpdateChannel channel) {
+      return switch (channel) {
+        UpdateChannel.stable => l.updateChannelStable,
+        UpdateChannel.dev => l.updateChannelDev,
+      };
     }
 
     String languageLabel(String code) {
@@ -266,6 +286,26 @@ class SettingsScreen extends ConsumerWidget {
                           onChanged: (value) {
                             unawaited(controller.update((s) => s.copyWith(autoCheckUpdates: value)));
                           },
+                        ),
+                        FieldRow(
+                          label: l.updateChannel,
+                          value: updateChannelLabel(settings.updateChannel),
+                          trailing: const Chevron(),
+                          onTap: updates.checking
+                              ? null
+                              : () async {
+                                  final channel = await showOptionPicker<UpdateChannel>(
+                                    context,
+                                    title: l.updateChannel,
+                                    options: UpdateChannel.values,
+                                    selected: settings.updateChannel,
+                                    label: updateChannelLabel,
+                                  );
+
+                                  if (channel != null && channel != settings.updateChannel) {
+                                    await switchUpdateChannel(channel);
+                                  }
+                                },
                         ),
                         FieldRow(
                           label: l.checkForUpdates,

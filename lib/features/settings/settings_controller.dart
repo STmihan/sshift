@@ -17,7 +17,8 @@ class SettingsController extends Notifier<AppSettings> {
     await ref.read(settingsRepositoryProvider).save(state);
     talker.info(
       'Settings: lang=${state.languageCode} theme=${state.themeMode.name} '
-      'currency=${state.currency} firstDay=${state.firstDayOfWeek} time=${state.timeFormat.name}',
+      'currency=${state.currency} firstDay=${state.firstDayOfWeek} time=${state.timeFormat.name} '
+      'updates=${state.updateChannel.name}',
     );
   }
 }

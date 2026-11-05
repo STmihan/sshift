@@ -1,0 +1,1 @@
+enum UpdateChannel { stable, dev }

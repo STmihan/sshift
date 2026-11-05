@@ -21,3 +21,10 @@ AppUpdate? appUpdateFromGithubRelease(Map<String, Object?> json) {
     releaseUrl: json['html_url'] as String? ?? '',
   );
 }
+
+List<AppUpdate> appUpdatesFromGithubReleases(List<Object?> json) {
+  return [
+    for (final release in json.whereType<Map<String, Object?>>())
+      if (release['draft'] != true) ?appUpdateFromGithubRelease(release),
+  ];
+}

@@ -5,6 +5,7 @@ import 'package:sshift/data/repositories/stored_settings_repository.dart';
 import 'package:sshift/data/settings/settings_store.dart';
 import 'package:sshift/domain/models/app_settings.dart';
 import 'package:sshift/domain/models/time_format.dart';
+import 'package:sshift/domain/models/update_channel.dart';
 
 void main() {
   late AppDatabase db;
@@ -24,6 +25,7 @@ void main() {
     expect(settings.currency, AppSettings.defaultCurrency);
     expect(settings.timeFormat, TimeFormat.system);
     expect(settings.notificationsEnabled, isTrue);
+    expect(settings.updateChannel, UpdateChannel.stable);
   });
 
   test('saved settings survive reopening the store', () async {
@@ -34,6 +36,7 @@ void main() {
         firstDayOfWeek: 1,
         timeFormat: TimeFormat.hours24,
         notificationsEnabled: false,
+        updateChannel: UpdateChannel.dev,
       ),
     );
 
@@ -44,6 +47,7 @@ void main() {
     expect(settings.firstDayOfWeek, 1);
     expect(settings.timeFormat, TimeFormat.hours24);
     expect(settings.notificationsEnabled, isFalse);
+    expect(settings.updateChannel, UpdateChannel.dev);
   });
 
   test('clearing an optional setting removes it', () async {

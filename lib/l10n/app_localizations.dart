@@ -674,6 +674,24 @@ abstract class AppLocalizations {
   /// **'Check for updates'**
   String get checkForUpdates;
 
+  /// No description provided for @updateChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Update channel'**
+  String get updateChannel;
+
+  /// No description provided for @updateChannelStable.
+  ///
+  /// In en, this message translates to:
+  /// **'Stable'**
+  String get updateChannelStable;
+
+  /// No description provided for @updateChannelDev.
+  ///
+  /// In en, this message translates to:
+  /// **'Dev (test builds)'**
+  String get updateChannelDev;
+
   /// No description provided for @newVersionAvailable.
   ///
   /// In en, this message translates to:

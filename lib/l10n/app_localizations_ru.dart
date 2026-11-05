@@ -376,6 +376,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get checkForUpdates => 'Проверить обновления';
 
   @override
+  String get updateChannel => 'Канал обновлений';
+
+  @override
+  String get updateChannelStable => 'Стабильный';
+
+  @override
+  String get updateChannelDev => 'Dev (тестовые сборки)';
+
+  @override
   String get newVersionAvailable => 'Доступна новая версия';
 
   @override

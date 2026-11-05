@@ -5,6 +5,7 @@ import '../../core/logger.dart';
 import '../../core/utils/versions.dart';
 import '../../data/data_providers.dart';
 import '../../domain/models/app_update.dart';
+import '../../domain/models/update_channel.dart';
 import '../settings/settings_controller.dart';
 import 'updates_state.dart';
 
@@ -49,6 +50,15 @@ class UpdatesController extends Notifier<UpdatesState> {
     return _check();
   }
 
+  Future<AppUpdate?> switchChannel(UpdateChannel channel) async {
+    await ref.read(settingsProvider.notifier).update((s) => s.copyWith(updateChannel: channel));
+    await ref.read(updatePreferencesRepositoryProvider).cacheUpdate(null);
+    state = const UpdatesState();
+    talker.info('Update channel switched to ${channel.name}');
+
+    return _check();
+  }
+
   Future<void> postpone(AppUpdate update) async {
     await ref.read(updatePreferencesRepositoryProvider).skipVersion(update.version);
     talker.info('Update ${update.version} postponed');
@@ -70,13 +80,14 @@ class UpdatesController extends Notifier<UpdatesState> {
 
     try {
       final current = await ref.read(appVersionProvider.future);
-      final latest = await ref.read(updatesRepositoryProvider).fetchLatest();
+      final channel = ref.read(settingsProvider).updateChannel;
+      final latest = await ref.read(updatesRepositoryProvider).fetchLatest(channel);
       final update = latest != null && isNewerVersion(latest.version, current) ? latest : null;
 
       await preferences.markChecked(DateTime.now());
       await preferences.cacheUpdate(update);
       state = UpdatesState(available: update);
-      talker.info('Update check: current $current, latest ${latest?.version}');
+      talker.info('Update check (${channel.name}): current $current, latest ${latest?.version}');
 
       return update;
     } on Exception {

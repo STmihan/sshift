@@ -7,8 +7,10 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import '../../core/app_links.dart';
+import '../../core/utils/versions.dart';
 import '../../domain/models/app_update.dart';
 import '../../domain/models/download_progress.dart';
+import '../../domain/models/update_channel.dart';
 import '../../domain/repositories/updates_repository.dart';
 import '../mappers/github_release_mapper.dart';
 
@@ -21,6 +23,7 @@ class GithubUpdatesRepository implements UpdatesRepository {
     'X-GitHub-Api-Version': '2022-11-28',
   };
   static const _progressSteps = 200;
+  static const _releasesPageSize = 30;
   static const _partialSuffix = '.part';
 
   final Future<Directory> Function() _downloadsDirectory;
@@ -36,8 +39,40 @@ class GithubUpdatesRepository implements UpdatesRepository {
   }
 
   @override
-  Future<AppUpdate?> fetchLatest() async {
-    final response = await http.get(Uri.parse(githubLatestReleaseApiUrl), headers: _headers);
+  Future<AppUpdate?> fetchLatest(UpdateChannel channel) {
+    return switch (channel) {
+      UpdateChannel.stable => _fetchLatestStable(),
+      UpdateChannel.dev => _fetchNewestRelease(),
+    };
+  }
+
+  Future<AppUpdate?> _fetchLatestStable() async {
+    final body = await _getJson(Uri.parse(githubLatestReleaseApiUrl));
+
+    return body == null ? null : appUpdateFromGithubRelease(body as Map<String, Object?>);
+  }
+
+  Future<AppUpdate?> _fetchNewestRelease() async {
+    final uri = Uri.parse(githubReleasesApiUrl).replace(queryParameters: {'per_page': '$_releasesPageSize'});
+    final body = await _getJson(uri);
+
+    if (body == null) {
+      return null;
+    }
+
+    AppUpdate? newest;
+
+    for (final update in appUpdatesFromGithubReleases(body as List<Object?>)) {
+      if (newest == null || isNewerVersion(update.version, newest.version)) {
+        newest = update;
+      }
+    }
+
+    return newest;
+  }
+
+  Future<Object?> _getJson(Uri uri) async {
+    final response = await http.get(uri, headers: _headers);
 
     if (response.statusCode == HttpStatus.notFound) {
       return null;
@@ -47,7 +82,7 @@ class GithubUpdatesRepository implements UpdatesRepository {
       throw HttpException('GitHub API responded with ${response.statusCode}');
     }
 
-    return appUpdateFromGithubRelease(jsonDecode(response.body) as Map<String, Object?>);
+    return jsonDecode(response.body);
   }
 
   @override
