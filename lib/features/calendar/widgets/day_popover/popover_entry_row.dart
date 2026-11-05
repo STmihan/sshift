@@ -8,6 +8,7 @@ class PopoverEntryRow extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.location,
+    required this.notes,
     required this.trailing,
     required this.earned,
     required this.onTap,
@@ -15,12 +16,13 @@ class PopoverEntryRow extends StatelessWidget {
   });
 
   static const _detailFontSize = 12.0;
-  static const _locationIconSize = 13.0;
+  static const _detailIconSize = 13.0;
 
   final Widget leading;
   final String title;
   final String subtitle;
   final String location;
+  final String notes;
   final String trailing;
   final String earned;
   final VoidCallback onTap;
@@ -52,7 +54,11 @@ class PopoverEntryRow extends StatelessWidget {
                   Text(subtitle, style: detailStyle),
                   if (location.isNotEmpty) ...[
                     const SizedBox(height: 2),
-                    _locationLine(detailStyle),
+                    _detailLine(Icons.place_outlined, location, detailStyle),
+                  ],
+                  if (notes.isNotEmpty) ...[
+                    const SizedBox(height: 2),
+                    _detailLine(Icons.notes_rounded, _singleLine(notes), detailStyle),
                   ],
                 ],
               ),
@@ -80,15 +86,19 @@ class PopoverEntryRow extends StatelessWidget {
     );
   }
 
-  Widget _locationLine(TextStyle style) {
+  Widget _detailLine(IconData icon, String text, TextStyle style) {
     return Row(
       children: [
-        Icon(Icons.place_outlined, size: _locationIconSize, color: style.color),
+        Icon(icon, size: _detailIconSize, color: style.color),
         const SizedBox(width: 3),
         Expanded(
-          child: Text(location, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
+          child: Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, softWrap: false, style: style),
         ),
       ],
     );
+  }
+
+  String _singleLine(String text) {
+    return text.replaceAll(RegExp(r'\s+'), ' ').trim();
   }
 }

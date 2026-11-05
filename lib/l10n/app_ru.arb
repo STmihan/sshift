@@ -108,7 +108,7 @@
   "checkForUpdates": "Проверить обновления",
   "updateChannel": "Канал обновлений",
   "updateChannelStable": "Стабильный",
-  "updateChannelDev": "Dev (тестовые сборки)",
+  "updateChannelDev": "Dev",
   "newVersionAvailable": "Доступна новая версия",
   "upToDate": "У вас последняя версия",
   "updateCheckFailed": "Не удалось проверить обновления",

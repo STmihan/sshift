@@ -374,7 +374,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get updateChannelStable => 'Stable';
 
   @override
-  String get updateChannelDev => 'Dev (test builds)';
+  String get updateChannelDev => 'Dev';
 
   @override
   String get newVersionAvailable => 'New version available';

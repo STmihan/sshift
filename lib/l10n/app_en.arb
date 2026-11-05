@@ -130,7 +130,7 @@
   "checkForUpdates": "Check for updates",
   "updateChannel": "Update channel",
   "updateChannelStable": "Stable",
-  "updateChannelDev": "Dev (test builds)",
+  "updateChannelDev": "Dev",
   "newVersionAvailable": "New version available",
   "upToDate": "You have the latest version",
   "updateCheckFailed": "Couldn't check for updates",

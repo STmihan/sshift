@@ -689,7 +689,7 @@ abstract class AppLocalizations {
   /// No description provided for @updateChannelDev.
   ///
   /// In en, this message translates to:
-  /// **'Dev (test builds)'**
+  /// **'Dev'**
   String get updateChannelDev;
 
   /// No description provided for @newVersionAvailable.
