@@ -12,6 +12,7 @@ import '../../../entries/event_sheet.dart';
 import '../../../entries/shift_sheet.dart';
 import '../../../schedule/schedule_actions.dart';
 import '../../../schedule/schedule_providers.dart';
+import '../../../settings/settings_controller.dart';
 import '../../../templates/templates_providers.dart';
 import '../../../templates/widgets/template_picker_sheet.dart';
 import 'popover_add_button.dart';
@@ -28,6 +29,11 @@ class PopoverBubble extends ConsumerWidget {
     final p = context.palette;
     final entries = ref.watch(dayEntriesProvider(dayKey(day)));
     final templates = ref.watch(templatesByIdProvider);
+    final currency = ref.watch(settingsProvider.select((s) => s.currency));
+    String earnedText(int earned) {
+      return earned > 0 ? formatMoney(context, earned, currency) : '';
+    }
+
     final divider = Padding(
       padding: const EdgeInsets.symmetric(horizontal: 14),
       child: Divider(height: 1, thickness: 1, color: p.onPopover.withValues(alpha: 0.12)),
@@ -43,7 +49,9 @@ class PopoverBubble extends ConsumerWidget {
           ),
           title: templates[s.templateId]?.title ?? l.shift,
           subtitle: formatSpan(context, s),
+          location: s.location,
           trailing: formatDuration(context, s.workedMinutes),
+          earned: earnedText(s.earned),
           onTap: () => showShiftSheet(context, s),
         ),
       for (final e in entries.events)
@@ -54,7 +62,9 @@ class PopoverBubble extends ConsumerWidget {
           ),
           title: e.title,
           subtitle: formatSpan(context, e),
+          location: e.location,
           trailing: formatDuration(context, e.spanMinutes),
+          earned: earnedText(e.earned),
           onTap: () => showEventSheet(context, e),
         ),
     ];
