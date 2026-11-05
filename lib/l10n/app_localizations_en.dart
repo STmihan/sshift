@@ -386,6 +386,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get updateCheckFailed => 'Couldn\'t check for updates';
 
   @override
+  String get updateCheckRateLimited =>
+      'GitHub is temporarily limiting update checks. Try again later or turn off your VPN';
+
+  @override
+  String updateCheckRateLimitedUntil(String time) {
+    return 'GitHub is temporarily limiting update checks. Try again after $time or turn off your VPN';
+  }
+
+  @override
   String updateAvailable(String version) {
     return 'Version $version is available';
   }

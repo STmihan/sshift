@@ -710,6 +710,18 @@ abstract class AppLocalizations {
   /// **'Couldn\'t check for updates'**
   String get updateCheckFailed;
 
+  /// No description provided for @updateCheckRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub is temporarily limiting update checks. Try again later or turn off your VPN'**
+  String get updateCheckRateLimited;
+
+  /// No description provided for @updateCheckRateLimitedUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub is temporarily limiting update checks. Try again after {time} or turn off your VPN'**
+  String updateCheckRateLimitedUntil(String time);
+
   /// No description provided for @updateAvailable.
   ///
   /// In en, this message translates to:

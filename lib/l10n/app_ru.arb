@@ -112,6 +112,8 @@
   "newVersionAvailable": "Доступна новая версия",
   "upToDate": "У вас последняя версия",
   "updateCheckFailed": "Не удалось проверить обновления",
+  "updateCheckRateLimited": "GitHub временно ограничил проверку обновлений. Попробуйте позже или отключите VPN",
+  "updateCheckRateLimitedUntil": "GitHub временно ограничил проверку обновлений. Попробуйте после {time} или отключите VPN",
   "updateAvailable": "Доступна версия {version}",
   "updateInstalledVersion": "Установлена версия",
   "updateDownloadSize": "Размер загрузки",

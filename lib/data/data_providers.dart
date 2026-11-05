@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
@@ -65,7 +66,11 @@ final settingsRepositoryProvider = Provider<SettingsRepository>(
 );
 
 final updatesRepositoryProvider = Provider<UpdatesRepository>((ref) {
-  return GithubUpdatesRepository();
+  final client = http.Client();
+
+  ref.onDispose(client.close);
+
+  return GithubUpdatesRepository(client: client);
 });
 
 final updatePreferencesRepositoryProvider = Provider<UpdatePreferencesRepository>((ref) {

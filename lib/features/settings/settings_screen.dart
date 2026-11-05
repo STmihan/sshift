@@ -23,6 +23,7 @@ import '../../domain/models/time_format.dart';
 import '../../domain/models/update_channel.dart';
 import '../../l10n/app_localizations.dart';
 import '../reminders/reminder_permission.dart';
+import '../updates/update_check_error_text.dart';
 import '../updates/update_sheet.dart';
 import '../updates/updates_controller.dart';
 import '../updates/widgets/update_available_row.dart';
@@ -56,7 +57,6 @@ class SettingsScreen extends ConsumerWidget {
     Future<void> checkForUpdates() async {
       final messenger = ScaffoldMessenger.of(context);
       final upToDate = l.upToDate;
-      final failed = l.updateCheckFailed;
 
       try {
         final update = await ref.read(updatesControllerProvider.notifier).checkNow();
@@ -74,19 +74,24 @@ class SettingsScreen extends ConsumerWidget {
         await showUpdateSheet(context, update);
       } on Exception catch (error, stack) {
         talker.handle(error, stack, 'Manual update check failed');
-        messenger.showSnackBar(SnackBar(content: Text(failed)));
+
+        if (context.mounted) {
+          messenger.showSnackBar(SnackBar(content: Text(updateCheckErrorText(context, error))));
+        }
       }
     }
 
     Future<void> switchUpdateChannel(UpdateChannel channel) async {
       final messenger = ScaffoldMessenger.of(context);
-      final failed = l.updateCheckFailed;
 
       try {
         await ref.read(updatesControllerProvider.notifier).switchChannel(channel);
       } on Exception catch (error, stack) {
         talker.handle(error, stack, 'Update check after channel switch failed');
-        messenger.showSnackBar(SnackBar(content: Text(failed)));
+
+        if (context.mounted) {
+          messenger.showSnackBar(SnackBar(content: Text(updateCheckErrorText(context, error))));
+        }
       }
     }
 

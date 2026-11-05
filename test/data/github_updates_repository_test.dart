@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:path/path.dart' as p;
 import 'package:sshift/data/repositories/github_updates_repository.dart';
 import 'package:sshift/domain/models/app_update.dart';
@@ -21,7 +23,10 @@ void main() {
 
   setUp(() async {
     directory = await Directory.systemTemp.createTemp('updates');
-    repository = GithubUpdatesRepository(downloadsDirectory: () async => directory);
+    repository = GithubUpdatesRepository(
+      client: MockClient((_) async => http.Response('', 500)),
+      downloadsDirectory: () async => directory,
+    );
   });
 
   tearDown(() async {
