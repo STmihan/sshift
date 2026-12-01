@@ -332,7 +332,7 @@ void main() {
       await db.close();
 
       final version = schema.rawDatabase.select('PRAGMA user_version').single.values.single;
-      expect(version, 6);
+      expect(version, GeneratedHelper.versions.last);
     }
 
     test('title column already added', () async {

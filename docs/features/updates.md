@@ -58,5 +58,7 @@ The workflow treats any tag containing `-` as a pre-release (`prerelease: true`,
 - Versions are compared with semver (`pub_semver`): `1.0.6 < 1.0.7-dev.1 < 1.0.7-dev.2 < 1.0.7 < 1.0.8-dev.1`.
 - A dev user is offered the stable `1.0.7` on top of `1.0.7-dev.N`.
 - A user who switches from `dev` back to `stable` while on `1.0.8-dev.1` gets no update until a stable version above it (`1.0.8`) is released. Nothing is downgraded.
+- The next stable build may have an older database schema than the dev build. It still opens the database, see
+  `docs/features/database.md`.
 - The Android `versionCode` is the workflow run number. Dev and stable builds come from the same workflow, so it always grows and an APK of either channel installs over the other.
 - On Android the `-dev.N` suffix is kept in `versionName`, which is what `PackageInfo.version` reports to the update check.
