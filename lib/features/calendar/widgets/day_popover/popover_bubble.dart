@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/shift_colors.dart';
 import '../../../../core/theme/theme_context.dart';
 import '../../../../core/utils/dates.dart';
 import '../../../../core/utils/formatters.dart';
@@ -12,6 +11,7 @@ import '../../../entries/event_sheet.dart';
 import '../../../entries/shift_sheet.dart';
 import '../../../schedule/schedule_actions.dart';
 import '../../../schedule/schedule_providers.dart';
+import '../../../schedule/shift_appearance.dart';
 import '../../../settings/settings_controller.dart';
 import '../../../templates/templates_providers.dart';
 import '../../../templates/widgets/template_picker_sheet.dart';
@@ -40,14 +40,10 @@ class PopoverBubble extends ConsumerWidget {
     );
 
     final rows = <Widget>[
-      for (final s in entries.shifts)
+      for (final (s, appearance) in entries.shifts.map((s) => (s, ShiftAppearance.of(s, templates))))
         PopoverEntryRow(
-          leading: ShiftAvatar(
-            icon: templates[s.templateId]?.icon ?? '',
-            color: templates[s.templateId]?.color ?? fallbackShiftColor,
-            size: 26,
-          ),
-          title: templates[s.templateId]?.title ?? l.shift,
+          leading: ShiftAvatar(icon: appearance.icon, color: appearance.color, size: 26),
+          title: appearance.title ?? l.shift,
           subtitle: formatSpan(context, s),
           location: s.location,
           notes: s.notes,

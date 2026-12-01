@@ -49,7 +49,7 @@ deflated.
   ],
   "shifts": [
     {
-      "id": "…", "templateId": "…", "day": "2026-10-29",
+      "id": "…", "templateId": "…", "title": null, "color": null, "icon": null, "day": "2026-10-29",
       "allDay": false, "startMinute": 540, "endMinute": 1020, "breakMinutes": 60,
       "notes": "", "location": "", "pay": { "type": "none", "amount": 0 },
       "reminderOffset": -60, "updatedAt": "…"
@@ -73,6 +73,8 @@ Rules:
 
 - Enums (`pay.type`, `ownerType`) are written by name, never by index.
 - `day` is an ISO date (`yyyy-MM-dd`), timestamps are UTC ISO-8601.
+- `title`, `color` and `icon` of a shift are optional: `null` or a missing key means "as in the shift type". Files written
+  before these fields existed are imported as is; older app versions ignore the fields, so `formatVersion` stays 1.
 - `attachments` is omitted when the user exports without attachments.
 - The stored `path` of an attachment is not exported. On import the path is rebuilt with `attachmentRelativePath`
   (`<ownerId>/<id>_<safeName>`), the same helper `DriftAttachmentsRepository` uses.
@@ -124,9 +126,12 @@ Local records always win: nothing local is changed or deleted. `backupAdditions`
 - **Shift type** — skipped when its id exists locally, or when a local type has identical content (all fields except
   id, `sortOrder` and `updatedAt`). In the second case the backup's shifts are re-pointed to the local type.
   New types keep their relative order and are appended after the local ones (`sortOrder` = local max + 1, …).
-- **Shift** — skipped when its id exists locally, or when that day already has a shift of the same type (after the
-  re-pointing above). Paint mode treats "one shift of a type per day" as a rule (`toggleShift`), and a second one
-  would double the earnings in reports. The same rule removes duplicates inside the backup itself.
+- **Shift** — skipped when its id exists locally, or when a shift (local, or already taken from this backup) has the
+  same key: shift type (after the re-pointing above), day, all-day flag, start and end minute (ignored for all-day
+  shifts) and own title (`null` means "as in the type", so it equals a title identical to the type's). Color, icon, notes,
+  pay, location, break and reminder are not part of the key. Two shifts of one type on a day (for example morning
+  and evening, added via the day popover) are legitimate, so they both survive; losing a shift is worse than a
+  visible duplicate, which the user can delete. The same key removes duplicates inside the backup itself.
 - **Event** — skipped when its id exists locally, or when a local event has identical content (day, title, time,
   notes, location, pay, reminder; `updatedAt` is ignored). Several different events on one day are fine.
 - **Attachment** — imported only for shifts/events added by this merge; a local record keeps its own files.
@@ -139,8 +144,8 @@ always removed.
 
 ## Delete all data
 
-"Delete all data" (red row) opens a confirmation dialog whose "Yes" button stays disabled with a countdown for
-5 seconds (`DelayedConfirmDialog`). Confirming deletes the four tables in one transaction and the whole attachments
+"Delete all data" (red row) opens a confirmation sheet whose "Delete" button stays disabled with a countdown for
+5 seconds (`confirmDelete` with a delay). Confirming deletes the four tables in one transaction and the whole attachments
 folder. The `settings` table stays. Reminders are cancelled by `ReminderSync`, which reacts to the empty tables.
 
 No Drift schema change is needed, so there is no migration.
@@ -168,13 +173,18 @@ immutable object, so it crosses the isolate boundary with its type intact.
 - `data/mappers/*_row_mapper.dart` — Drift rows ↔ domain models, shared with the regular repositories.
 - `data/repositories/drift_backup_repository.dart` — bulk read, replace, merge, delete all.
 - `features/settings/backup/` — export sheet, import flow and sheet, delete-all flow.
-- `core/widgets/delayed_confirm_dialog.dart` — confirmation dialog with a delayed "Yes".
+- `core/widgets/confirm_delete_sheet.dart` — delete confirmation sheet with an optional delay of the "Delete" button.
 
 ## Tests
 
 `test/data/drift_backup_repository_test.dart` covers the round trip (rows and file bytes), export without files,
 skipping draft attachments, and rejection of non-zip files, newer versions, broken references, missing attachment
 files and path-like ids, checking that a rejected import leaves rows and files untouched. It also covers merge
-(local records kept, only new added, sort order appended, same-day shift skipped, identical shift type reused,
-identical event skipped, second merge adds nothing) and `deleteAll`. `test/core/widgets/delayed_confirm_dialog_test.dart`
-checks the 5-second countdown.
+(local records kept, only new added, sort order appended, a shift with the same key skipped, a second shift of one
+type on a day kept, identical shift type reused, identical event skipped, second merge adds nothing) and `deleteAll`.
+`test/core/widgets/confirm_delete_sheet_test.dart` checks the 5-second countdown.
+
+`test/data/backup_additions_test.dart` tests the pure merge function: morning and evening shifts of one type on one day
+both survive, the same time with a different own title survives, an own title equal to the type's title counts as the
+same shift, the same key with different color, notes or pay is skipped, all-day shifts with different minutes are equal,
+duplicates inside a backup after type re-pointing are removed, and a second merge adds nothing.

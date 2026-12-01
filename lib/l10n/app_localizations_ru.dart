@@ -185,6 +185,34 @@ class AppLocalizationsRu extends AppLocalizations {
   String get openFileFailed => 'Не удалось открыть файл';
 
   @override
+  String deleteShiftsTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Удалить смены?',
+      one: 'Удалить смену?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deleteShiftsBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Удалятся все смены этого типа за этот день вместе с заметками и файлами.',
+      one: 'Вместе с ней удалятся её название, иконка, цвет, заметки и файлы.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get deleteEventTitle => 'Удалить событие?';
+
+  @override
+  String get deleteEntryBody => 'Заметки и файлы тоже удалятся. Вернуть их нельзя.';
+
+  @override
   String get deleteShiftTypeTitle => 'Удалить тип смены?';
 
   @override
@@ -304,6 +332,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get currency => 'Валюта';
+
+  @override
+  String get compactMode => 'Компактный режим';
 
   @override
   String get system => 'Системный';
@@ -545,11 +576,8 @@ class AppLocalizationsRu extends AppLocalizations {
       'Все типы смен, смены, события и файлы будут удалены с этого устройства без возможности восстановления. Настройки останутся.';
 
   @override
-  String get yes => 'Да';
-
-  @override
-  String yesCountdown(int seconds) {
-    return 'Да ($seconds)';
+  String deleteCountdown(int seconds) {
+    return 'Удалить ($seconds)';
   }
 
   @override

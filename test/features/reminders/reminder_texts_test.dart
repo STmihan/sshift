@@ -14,7 +14,9 @@ void main() {
     await initializeDateFormatting();
   });
 
-  final texts = ReminderTexts.fromSettings(const AppSettings(languageCode: 'en', timeFormat: TimeFormat.hours24));
+  final texts = ReminderTexts.fromSettings(
+    const AppSettings(languageCode: 'en', timeFormat: TimeFormat.hours24, compactCalendar: false),
+  );
 
   test('day is relative to the moment the reminder fires', () {
     expect(

@@ -183,6 +183,135 @@ void main() {
     expect(await Directory('${root.path}_old').exists(), isFalse);
   });
 
+  test('own title, color and icon of a shift survive export and both import modes', () async {
+    await templates.upsert(_template('t1'));
+    await schedule.upsertShift(
+      _shift('s1', 't1').copyWith(title: () => 'Extra', color: () => 0xFF3F6FD8, icon: () => 'EX'),
+    );
+    final original = await dump();
+    final path = await backup.export(includeAttachments: false, appVersion: _appVersion);
+
+    for (final mode in BackupImportMode.values) {
+      await schedule.deleteShift('s1');
+      await backup.restore(path, mode);
+
+      expect((await dump())['shifts'], original['shifts']);
+    }
+  });
+
+  test('backup made before own titles and colors is imported', () async {
+    final path = await archive({
+      ...header(),
+      'templates': [
+        {
+          'id': 't1',
+          'title': 'Day',
+          'icon': 'D',
+          'color': 1,
+          'allDay': false,
+          'startMinute': 540,
+          'endMinute': 1020,
+          'breakMinutes': 0,
+          'pay': {'type': 'none', 'amount': 0},
+          'location': '',
+          'sortOrder': 0,
+          'reminderOffset': null,
+          'updatedAt': '2026-10-20T08:00:00.000Z',
+        },
+      ],
+      'shifts': [
+        {
+          'id': 's1',
+          'templateId': 't1',
+          'day': '2026-10-29',
+          'allDay': false,
+          'startMinute': 540,
+          'endMinute': 1020,
+          'breakMinutes': 0,
+          'notes': '',
+          'location': '',
+          'pay': {'type': 'none', 'amount': 0},
+          'reminderOffset': null,
+          'updatedAt': '2026-10-20T08:00:00.000Z',
+        },
+      ],
+    });
+
+    await backup.restore(path, BackupImportMode.replace);
+    final shift = (await db.select(db.shifts).get()).single;
+
+    expect((shift.title, shift.color, shift.icon), (null, null, null));
+  });
+
+  test('imported shift titles are trimmed and blank ones are dropped', () async {
+    Map<String, Object?> shiftJson(String id, String day, Object? title) {
+      return {
+        'id': id,
+        'templateId': 't1',
+        'title': title,
+        'day': day,
+        'allDay': false,
+        'startMinute': 540,
+        'endMinute': 1020,
+        'breakMinutes': 0,
+        'notes': '',
+        'location': '',
+        'pay': {'type': 'none', 'amount': 0},
+        'reminderOffset': null,
+        'updatedAt': '2026-10-20T08:00:00.000Z',
+      };
+    }
+
+    final path = await archive({
+      ...header(),
+      'templates': [
+        {
+          'id': 't1',
+          'title': 'Day',
+          'icon': 'D',
+          'color': 1,
+          'allDay': false,
+          'startMinute': 540,
+          'endMinute': 1020,
+          'breakMinutes': 0,
+          'pay': {'type': 'none', 'amount': 0},
+          'location': '',
+          'sortOrder': 0,
+          'reminderOffset': null,
+          'updatedAt': '2026-10-20T08:00:00.000Z',
+        },
+      ],
+      'shifts': [
+        shiftJson('s1', '2026-10-29', '  Extra  '),
+        shiftJson('s2', '2026-10-30', '   '),
+        shiftJson('s3', '2026-10-31', ''),
+      ],
+    });
+
+    await backup.restore(path, BackupImportMode.replace);
+    final titles = {for (final shift in await db.select(db.shifts).get()) shift.id: shift.title};
+
+    expect(titles, {'s1': 'Extra', 's2': null, 's3': null});
+  });
+
+  test('merge keeps the own title and color of a shift whose type is replaced by an identical local one', () async {
+    await templates.upsert(_template('t1'));
+    await schedule.upsertShift(
+      _shift('s1', 't1').copyWith(title: () => 'Extra', color: () => 0xFF3F6FD8, icon: () => 'EX'),
+    );
+    final path = await backup.export(includeAttachments: false, appVersion: _appVersion);
+
+    await templates.delete('t1');
+    await templates.upsert(_template('local-day').copyWith(title: 'Day t1'));
+    final written = await backup.restore(path, BackupImportMode.merge);
+    final shift = (await db.select(db.shifts).get()).single;
+
+    expect(written.templates, 0);
+    expect(written.shifts, 1);
+    expect(shift.templateId, 'local-day');
+    expect((shift.title, shift.color, shift.icon), ('Extra', 0xFF3F6FD8, 'EX'));
+  });
+
   test('inspect reports what the backup contains', () async {
     await seed();
     final path = await backup.export(includeAttachments: true, appVersion: _appVersion);
@@ -257,7 +386,7 @@ void main() {
     expect(imported.sortOrder, 5);
   });
 
-  test('merge skips a shift when the day already has a shift of that type', () async {
+  test('merge skips a shift that matches a local one under another id', () async {
     await seed();
     final path = await backup.export(includeAttachments: true, appVersion: _appVersion);
 
@@ -268,6 +397,18 @@ void main() {
     expect(written.shifts, 0);
     expect(written.attachments, 0);
     expect((await db.select(db.shifts).get()).map((s) => s.id), ['s2']);
+  });
+
+  test('merge keeps a second shift of the same type on a day', () async {
+    await seed();
+    final path = await backup.export(includeAttachments: false, appVersion: _appVersion);
+
+    await schedule.deleteShift('s1');
+    await schedule.upsertShift(_shift('s2', 't1').copyWith(startMinute: 20 * 60, endMinute: 23 * 60));
+    final written = await backup.restore(path, BackupImportMode.merge);
+
+    expect(written.shifts, 1);
+    expect((await db.select(db.shifts).get()).map((s) => s.id), unorderedEquals(['s1', 's2']));
   });
 
   test('merging the same backup twice adds nothing the second time', () async {

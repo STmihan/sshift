@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/shift_colors.dart';
-import '../../../core/theme/theme_context.dart';
-import '../../../core/widgets/group_card.dart';
+import '../theme/shift_colors.dart';
+import '../theme/theme_context.dart';
+import 'group_card.dart';
 
 class ColorPicker extends StatelessWidget {
   const ColorPicker({required this.selected, required this.onChanged, super.key});

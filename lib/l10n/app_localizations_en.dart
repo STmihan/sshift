@@ -185,6 +185,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openFileFailed => 'Can\'t open the file';
 
   @override
+  String deleteShiftsTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Delete shifts?',
+      one: 'Delete shift?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deleteShiftsBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'All shifts of this type on this day will be deleted with their notes and files.',
+      one: 'Its own title, icon, color, notes and files will be deleted too.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get deleteEventTitle => 'Delete event?';
+
+  @override
+  String get deleteEntryBody => 'Its notes and files will be deleted too. This can\'t be undone.';
+
+  @override
   String get deleteShiftTypeTitle => 'Delete shift type?';
 
   @override
@@ -296,6 +324,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get currency => 'Currency';
+
+  @override
+  String get compactMode => 'Compact mode';
 
   @override
   String get system => 'System';
@@ -535,11 +566,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'All shift types, shifts, events and files will be deleted from this device. This can\'t be undone. Settings will stay.';
 
   @override
-  String get yes => 'Yes';
-
-  @override
-  String yesCountdown(int seconds) {
-    return 'Yes ($seconds)';
+  String deleteCountdown(int seconds) {
+    return 'Delete ($seconds)';
   }
 
   @override

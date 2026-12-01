@@ -68,6 +68,12 @@
   "deleteAttachment": "Delete file?",
   "openFileFailed": "Can't open the file",
 
+  "deleteShiftsTitle": "{count, plural, =1{Delete shift?} other{Delete shifts?}}",
+  "@deleteShiftsTitle": {"placeholders": {"count": {"type": "int"}}},
+  "deleteShiftsBody": "{count, plural, =1{Its own title, icon, color, notes and files will be deleted too.} other{All shifts of this type on this day will be deleted with their notes and files.}}",
+  "@deleteShiftsBody": {"placeholders": {"count": {"type": "int"}}},
+  "deleteEventTitle": "Delete event?",
+  "deleteEntryBody": "Its notes and files will be deleted too. This can't be undone.",
   "deleteShiftTypeTitle": "Delete shift type?",
   "deleteShiftTypeBody": "All shifts of this type will also be removed from the calendar.",
 
@@ -103,6 +109,7 @@
   "timeFormat24": "24-hour",
   "timeFormat12": "12-hour (AM/PM)",
   "currency": "Currency",
+  "compactMode": "Compact mode",
   "system": "System",
   "themeLight": "Light",
   "themeDark": "Dark",
@@ -183,9 +190,8 @@
   "dataDeleteAll": "Delete all data",
   "dataDeleteAllTitle": "Delete all data?",
   "dataDeleteAllBody": "All shift types, shifts, events and files will be deleted from this device. This can't be undone. Settings will stay.",
-  "yes": "Yes",
-  "yesCountdown": "Yes ({seconds})",
-  "@yesCountdown": {"placeholders": {"seconds": {"type": "int"}}},
+  "deleteCountdown": "Delete ({seconds})",
+  "@deleteCountdown": {"placeholders": {"seconds": {"type": "int"}}},
   "dataDeleted": "All data deleted",
   "dataDeleteFailed": "Couldn't delete data"
 }

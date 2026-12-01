@@ -4,6 +4,7 @@ import '../../core/id.dart';
 import '../../core/logger.dart';
 import '../../core/utils/dates.dart';
 import '../../data/data_providers.dart';
+import '../../domain/models/attachment_owner.dart';
 import '../../domain/models/pay.dart';
 import '../../domain/models/shift.dart';
 import '../../domain/models/shift_template.dart';
@@ -45,7 +46,11 @@ class ScheduleActions {
     return shift;
   }
 
-  Future<void> toggleShift(ShiftTemplate template, DateTime day) async {
+  Future<void> toggleShift(
+    ShiftTemplate template,
+    DateTime day, {
+    required Future<bool> Function(int count) confirmRemoval,
+  }) async {
     final date = dateOnly(day);
     final existing = await _repository.getShifts(date, addDays(date, 1));
     final sameType = existing.where((s) => s.templateId == template.id).toList();
@@ -55,10 +60,30 @@ class ScheduleActions {
       return;
     }
 
+    if (await _losesUserData(sameType) && !await confirmRemoval(sameType.length)) {
+      return;
+    }
+
     for (final shift in sameType) {
       await _repository.deleteShift(shift.id);
     }
 
     talker.info('Shift removed: ${template.title} on ${dayKey(date)}');
+  }
+
+  Future<bool> _losesUserData(List<Shift> shifts) async {
+    if (shifts.length > 1) {
+      return true;
+    }
+
+    final shift = shifts.single;
+
+    if (shift.title != null || shift.color != null || shift.icon != null || shift.notes.isNotEmpty) {
+      return true;
+    }
+
+    final attachments = await _ref.read(attachmentsRepositoryProvider).watchFor(AttachmentOwner.shift(shift.id)).first;
+
+    return attachments.isNotEmpty;
   }
 }

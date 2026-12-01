@@ -5,7 +5,7 @@ import 'package:open_filex/open_filex.dart';
 
 import '../../../../core/logger.dart';
 import '../../../../core/theme/theme_context.dart';
-import '../../../../core/widgets/confirm_delete_dialog.dart';
+import '../../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../../core/widgets/group_card.dart';
 import '../../../../core/widgets/section_label.dart';
 import '../../../../data/data_providers.dart';

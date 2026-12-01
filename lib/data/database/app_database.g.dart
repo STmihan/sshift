@@ -3,7 +3,8 @@
 part of 'app_database.dart';
 
 // ignore_for_file: type=lint
-class $ShiftTemplatesTable extends ShiftTemplates with TableInfo<$ShiftTemplatesTable, TemplateRow> {
+class $ShiftTemplatesTable extends ShiftTemplates
+    with TableInfo<$ShiftTemplatesTable, TemplateRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -442,7 +443,9 @@ class TemplateRow extends DataClass implements Insertable<TemplateRow> {
       location: Value(location),
       sortOrder: Value(sortOrder),
       updatedAt: Value(updatedAt),
-      reminderOffset: reminderOffset == null && nullToAbsent ? const Value.absent() : Value(reminderOffset),
+      reminderOffset: reminderOffset == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reminderOffset),
     );
   }
 
@@ -518,7 +521,9 @@ class TemplateRow extends DataClass implements Insertable<TemplateRow> {
     location: location ?? this.location,
     sortOrder: sortOrder ?? this.sortOrder,
     updatedAt: updatedAt ?? this.updatedAt,
-    reminderOffset: reminderOffset.present ? reminderOffset.value : this.reminderOffset,
+    reminderOffset: reminderOffset.present
+        ? reminderOffset.value
+        : this.reminderOffset,
   );
   TemplateRow copyWithCompanion(ShiftTemplatesCompanion data) {
     return TemplateRow(
@@ -527,15 +532,21 @@ class TemplateRow extends DataClass implements Insertable<TemplateRow> {
       icon: data.icon.present ? data.icon.value : this.icon,
       color: data.color.present ? data.color.value : this.color,
       allDay: data.allDay.present ? data.allDay.value : this.allDay,
-      startMinute: data.startMinute.present ? data.startMinute.value : this.startMinute,
+      startMinute: data.startMinute.present
+          ? data.startMinute.value
+          : this.startMinute,
       endMinute: data.endMinute.present ? data.endMinute.value : this.endMinute,
-      breakMinutes: data.breakMinutes.present ? data.breakMinutes.value : this.breakMinutes,
+      breakMinutes: data.breakMinutes.present
+          ? data.breakMinutes.value
+          : this.breakMinutes,
       payType: data.payType.present ? data.payType.value : this.payType,
       payAmount: data.payAmount.present ? data.payAmount.value : this.payAmount,
       location: data.location.present ? data.location.value : this.location,
       sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
-      reminderOffset: data.reminderOffset.present ? data.reminderOffset.value : this.reminderOffset,
+      reminderOffset: data.reminderOffset.present
+          ? data.reminderOffset.value
+          : this.reminderOffset,
     );
   }
 
@@ -948,6 +959,33 @@ class $ShiftsTable extends Shifts with TableInfo<$ShiftsTable, ShiftRow> {
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _colorMeta = const VerificationMeta('color');
+  @override
+  late final GeneratedColumn<int> color = GeneratedColumn<int>(
+    'color',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _iconMeta = const VerificationMeta('icon');
+  @override
+  late final GeneratedColumn<String> icon = GeneratedColumn<String>(
+    'icon',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -963,6 +1001,9 @@ class $ShiftsTable extends Shifts with TableInfo<$ShiftsTable, ShiftRow> {
     payAmount,
     updatedAt,
     reminderOffset,
+    title,
+    color,
+    icon,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1084,6 +1125,24 @@ class $ShiftsTable extends Shifts with TableInfo<$ShiftsTable, ShiftRow> {
         ),
       );
     }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    }
+    if (data.containsKey('color')) {
+      context.handle(
+        _colorMeta,
+        color.isAcceptableOrUnknown(data['color']!, _colorMeta),
+      );
+    }
+    if (data.containsKey('icon')) {
+      context.handle(
+        _iconMeta,
+        icon.isAcceptableOrUnknown(data['icon']!, _iconMeta),
+      );
+    }
     return context;
   }
 
@@ -1145,6 +1204,18 @@ class $ShiftsTable extends Shifts with TableInfo<$ShiftsTable, ShiftRow> {
         DriftSqlType.int,
         data['${effectivePrefix}reminder_offset'],
       ),
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      ),
+      color: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}color'],
+      ),
+      icon: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}icon'],
+      ),
     );
   }
 
@@ -1168,6 +1239,9 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
   final int payAmount;
   final DateTime updatedAt;
   final int? reminderOffset;
+  final String? title;
+  final int? color;
+  final String? icon;
   const ShiftRow({
     required this.id,
     required this.templateId,
@@ -1182,6 +1256,9 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
     required this.payAmount,
     required this.updatedAt,
     this.reminderOffset,
+    this.title,
+    this.color,
+    this.icon,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1201,6 +1278,15 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
     if (!nullToAbsent || reminderOffset != null) {
       map['reminder_offset'] = Variable<int>(reminderOffset);
     }
+    if (!nullToAbsent || title != null) {
+      map['title'] = Variable<String>(title);
+    }
+    if (!nullToAbsent || color != null) {
+      map['color'] = Variable<int>(color);
+    }
+    if (!nullToAbsent || icon != null) {
+      map['icon'] = Variable<String>(icon);
+    }
     return map;
   }
 
@@ -1218,7 +1304,16 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
       payType: Value(payType),
       payAmount: Value(payAmount),
       updatedAt: Value(updatedAt),
-      reminderOffset: reminderOffset == null && nullToAbsent ? const Value.absent() : Value(reminderOffset),
+      reminderOffset: reminderOffset == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reminderOffset),
+      title: title == null && nullToAbsent
+          ? const Value.absent()
+          : Value(title),
+      color: color == null && nullToAbsent
+          ? const Value.absent()
+          : Value(color),
+      icon: icon == null && nullToAbsent ? const Value.absent() : Value(icon),
     );
   }
 
@@ -1241,6 +1336,9 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
       payAmount: serializer.fromJson<int>(json['payAmount']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
       reminderOffset: serializer.fromJson<int?>(json['reminderOffset']),
+      title: serializer.fromJson<String?>(json['title']),
+      color: serializer.fromJson<int?>(json['color']),
+      icon: serializer.fromJson<String?>(json['icon']),
     );
   }
   @override
@@ -1260,6 +1358,9 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
       'payAmount': serializer.toJson<int>(payAmount),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
       'reminderOffset': serializer.toJson<int?>(reminderOffset),
+      'title': serializer.toJson<String?>(title),
+      'color': serializer.toJson<int?>(color),
+      'icon': serializer.toJson<String?>(icon),
     };
   }
 
@@ -1277,6 +1378,9 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
     int? payAmount,
     DateTime? updatedAt,
     Value<int?> reminderOffset = const Value.absent(),
+    Value<String?> title = const Value.absent(),
+    Value<int?> color = const Value.absent(),
+    Value<String?> icon = const Value.absent(),
   }) => ShiftRow(
     id: id ?? this.id,
     templateId: templateId ?? this.templateId,
@@ -1290,23 +1394,39 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
     payType: payType ?? this.payType,
     payAmount: payAmount ?? this.payAmount,
     updatedAt: updatedAt ?? this.updatedAt,
-    reminderOffset: reminderOffset.present ? reminderOffset.value : this.reminderOffset,
+    reminderOffset: reminderOffset.present
+        ? reminderOffset.value
+        : this.reminderOffset,
+    title: title.present ? title.value : this.title,
+    color: color.present ? color.value : this.color,
+    icon: icon.present ? icon.value : this.icon,
   );
   ShiftRow copyWithCompanion(ShiftsCompanion data) {
     return ShiftRow(
       id: data.id.present ? data.id.value : this.id,
-      templateId: data.templateId.present ? data.templateId.value : this.templateId,
+      templateId: data.templateId.present
+          ? data.templateId.value
+          : this.templateId,
       day: data.day.present ? data.day.value : this.day,
       allDay: data.allDay.present ? data.allDay.value : this.allDay,
-      startMinute: data.startMinute.present ? data.startMinute.value : this.startMinute,
+      startMinute: data.startMinute.present
+          ? data.startMinute.value
+          : this.startMinute,
       endMinute: data.endMinute.present ? data.endMinute.value : this.endMinute,
-      breakMinutes: data.breakMinutes.present ? data.breakMinutes.value : this.breakMinutes,
+      breakMinutes: data.breakMinutes.present
+          ? data.breakMinutes.value
+          : this.breakMinutes,
       notes: data.notes.present ? data.notes.value : this.notes,
       location: data.location.present ? data.location.value : this.location,
       payType: data.payType.present ? data.payType.value : this.payType,
       payAmount: data.payAmount.present ? data.payAmount.value : this.payAmount,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
-      reminderOffset: data.reminderOffset.present ? data.reminderOffset.value : this.reminderOffset,
+      reminderOffset: data.reminderOffset.present
+          ? data.reminderOffset.value
+          : this.reminderOffset,
+      title: data.title.present ? data.title.value : this.title,
+      color: data.color.present ? data.color.value : this.color,
+      icon: data.icon.present ? data.icon.value : this.icon,
     );
   }
 
@@ -1325,7 +1445,10 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
           ..write('payType: $payType, ')
           ..write('payAmount: $payAmount, ')
           ..write('updatedAt: $updatedAt, ')
-          ..write('reminderOffset: $reminderOffset')
+          ..write('reminderOffset: $reminderOffset, ')
+          ..write('title: $title, ')
+          ..write('color: $color, ')
+          ..write('icon: $icon')
           ..write(')'))
         .toString();
   }
@@ -1345,6 +1468,9 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
     payAmount,
     updatedAt,
     reminderOffset,
+    title,
+    color,
+    icon,
   );
   @override
   bool operator ==(Object other) =>
@@ -1362,7 +1488,10 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
           other.payType == this.payType &&
           other.payAmount == this.payAmount &&
           other.updatedAt == this.updatedAt &&
-          other.reminderOffset == this.reminderOffset);
+          other.reminderOffset == this.reminderOffset &&
+          other.title == this.title &&
+          other.color == this.color &&
+          other.icon == this.icon);
 }
 
 class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
@@ -1379,6 +1508,9 @@ class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
   final Value<int> payAmount;
   final Value<DateTime> updatedAt;
   final Value<int?> reminderOffset;
+  final Value<String?> title;
+  final Value<int?> color;
+  final Value<String?> icon;
   final Value<int> rowid;
   const ShiftsCompanion({
     this.id = const Value.absent(),
@@ -1394,6 +1526,9 @@ class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
     this.payAmount = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.reminderOffset = const Value.absent(),
+    this.title = const Value.absent(),
+    this.color = const Value.absent(),
+    this.icon = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ShiftsCompanion.insert({
@@ -1410,6 +1545,9 @@ class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
     required int payAmount,
     required DateTime updatedAt,
     this.reminderOffset = const Value.absent(),
+    this.title = const Value.absent(),
+    this.color = const Value.absent(),
+    this.icon = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        templateId = Value(templateId),
@@ -1437,6 +1575,9 @@ class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
     Expression<int>? payAmount,
     Expression<DateTime>? updatedAt,
     Expression<int>? reminderOffset,
+    Expression<String>? title,
+    Expression<int>? color,
+    Expression<String>? icon,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1453,6 +1594,9 @@ class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
       if (payAmount != null) 'pay_amount': payAmount,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (reminderOffset != null) 'reminder_offset': reminderOffset,
+      if (title != null) 'title': title,
+      if (color != null) 'color': color,
+      if (icon != null) 'icon': icon,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1471,6 +1615,9 @@ class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
     Value<int>? payAmount,
     Value<DateTime>? updatedAt,
     Value<int?>? reminderOffset,
+    Value<String?>? title,
+    Value<int?>? color,
+    Value<String?>? icon,
     Value<int>? rowid,
   }) {
     return ShiftsCompanion(
@@ -1487,6 +1634,9 @@ class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
       payAmount: payAmount ?? this.payAmount,
       updatedAt: updatedAt ?? this.updatedAt,
       reminderOffset: reminderOffset ?? this.reminderOffset,
+      title: title ?? this.title,
+      color: color ?? this.color,
+      icon: icon ?? this.icon,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1533,6 +1683,15 @@ class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
     if (reminderOffset.present) {
       map['reminder_offset'] = Variable<int>(reminderOffset.value);
     }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (color.present) {
+      map['color'] = Variable<int>(color.value);
+    }
+    if (icon.present) {
+      map['icon'] = Variable<String>(icon.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1555,6 +1714,9 @@ class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
           ..write('payAmount: $payAmount, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('reminderOffset: $reminderOffset, ')
+          ..write('title: $title, ')
+          ..write('color: $color, ')
+          ..write('icon: $icon, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1941,7 +2103,9 @@ class EventRow extends DataClass implements Insertable<EventRow> {
       payType: Value(payType),
       payAmount: Value(payAmount),
       updatedAt: Value(updatedAt),
-      reminderOffset: reminderOffset == null && nullToAbsent ? const Value.absent() : Value(reminderOffset),
+      reminderOffset: reminderOffset == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reminderOffset),
     );
   }
 
@@ -2009,7 +2173,9 @@ class EventRow extends DataClass implements Insertable<EventRow> {
     payType: payType ?? this.payType,
     payAmount: payAmount ?? this.payAmount,
     updatedAt: updatedAt ?? this.updatedAt,
-    reminderOffset: reminderOffset.present ? reminderOffset.value : this.reminderOffset,
+    reminderOffset: reminderOffset.present
+        ? reminderOffset.value
+        : this.reminderOffset,
   );
   EventRow copyWithCompanion(EventsCompanion data) {
     return EventRow(
@@ -2017,14 +2183,18 @@ class EventRow extends DataClass implements Insertable<EventRow> {
       day: data.day.present ? data.day.value : this.day,
       title: data.title.present ? data.title.value : this.title,
       allDay: data.allDay.present ? data.allDay.value : this.allDay,
-      startMinute: data.startMinute.present ? data.startMinute.value : this.startMinute,
+      startMinute: data.startMinute.present
+          ? data.startMinute.value
+          : this.startMinute,
       endMinute: data.endMinute.present ? data.endMinute.value : this.endMinute,
       notes: data.notes.present ? data.notes.value : this.notes,
       location: data.location.present ? data.location.value : this.location,
       payType: data.payType.present ? data.payType.value : this.payType,
       payAmount: data.payAmount.present ? data.payAmount.value : this.payAmount,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
-      reminderOffset: data.reminderOffset.present ? data.reminderOffset.value : this.reminderOffset,
+      reminderOffset: data.reminderOffset.present
+          ? data.reminderOffset.value
+          : this.reminderOffset,
     );
   }
 
@@ -2264,7 +2434,8 @@ class EventsCompanion extends UpdateCompanion<EventRow> {
   }
 }
 
-class $AttachmentsTable extends Attachments with TableInfo<$AttachmentsTable, AttachmentRow> {
+class $AttachmentsTable extends Attachments
+    with TableInfo<$AttachmentsTable, AttachmentRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -2574,7 +2745,8 @@ class AttachmentRow extends DataClass implements Insertable<AttachmentRow> {
   }
 
   @override
-  int get hashCode => Object.hash(id, ownerType, ownerId, name, path, size, createdAt);
+  int get hashCode =>
+      Object.hash(id, ownerType, ownerId, name, path, size, createdAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -2713,7 +2885,8 @@ class AttachmentsCompanion extends UpdateCompanion<AttachmentRow> {
   }
 }
 
-class $SettingsTable extends Settings with TableInfo<$SettingsTable, SettingRow> {
+class $SettingsTable extends Settings
+    with TableInfo<$SettingsTable, SettingRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -2862,11 +3035,12 @@ class SettingRow extends DataClass implements Insertable<SettingRow> {
     };
   }
 
-  SettingRow copyWith({String? key, String? value, DateTime? updatedAt}) => SettingRow(
-    key: key ?? this.key,
-    value: value ?? this.value,
-    updatedAt: updatedAt ?? this.updatedAt,
-  );
+  SettingRow copyWith({String? key, String? value, DateTime? updatedAt}) =>
+      SettingRow(
+        key: key ?? this.key,
+        value: value ?? this.value,
+        updatedAt: updatedAt ?? this.updatedAt,
+      );
   SettingRow copyWithCompanion(SettingsCompanion data) {
     return SettingRow(
       key: data.key.present ? data.key.value : this.key,
@@ -2890,7 +3064,10 @@ class SettingRow extends DataClass implements Insertable<SettingRow> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is SettingRow && other.key == this.key && other.value == this.value && other.updatedAt == this.updatedAt);
+      (other is SettingRow &&
+          other.key == this.key &&
+          other.value == this.value &&
+          other.updatedAt == this.updatedAt);
 }
 
 class SettingsCompanion extends UpdateCompanion<SettingRow> {
@@ -2995,7 +3172,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'CREATE INDEX attachments_owner ON attachments (owner_type, owner_id)',
   );
   @override
-  Iterable<TableInfo<Table, Object?>> get allTables => allSchemaEntities.whereType<TableInfo<Table, Object?>>();
+  Iterable<TableInfo<Table, Object?>> get allTables =>
+      allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     shiftTemplates,
@@ -3047,7 +3225,8 @@ typedef $$ShiftTemplatesTableUpdateCompanionBuilder =
       Value<int> rowid,
     });
 
-class $$ShiftTemplatesTableFilterComposer extends Composer<_$AppDatabase, $ShiftTemplatesTable> {
+class $$ShiftTemplatesTableFilterComposer
+    extends Composer<_$AppDatabase, $ShiftTemplatesTable> {
   $$ShiftTemplatesTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -3126,7 +3305,8 @@ class $$ShiftTemplatesTableFilterComposer extends Composer<_$AppDatabase, $Shift
   );
 }
 
-class $$ShiftTemplatesTableOrderingComposer extends Composer<_$AppDatabase, $ShiftTemplatesTable> {
+class $$ShiftTemplatesTableOrderingComposer
+    extends Composer<_$AppDatabase, $ShiftTemplatesTable> {
   $$ShiftTemplatesTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -3205,7 +3385,8 @@ class $$ShiftTemplatesTableOrderingComposer extends Composer<_$AppDatabase, $Shi
   );
 }
 
-class $$ShiftTemplatesTableAnnotationComposer extends Composer<_$AppDatabase, $ShiftTemplatesTable> {
+class $$ShiftTemplatesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ShiftTemplatesTable> {
   $$ShiftTemplatesTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -3213,37 +3394,48 @@ class $$ShiftTemplatesTableAnnotationComposer extends Composer<_$AppDatabase, $S
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get title => $composableBuilder(column: $table.title, builder: (column) => column);
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
 
-  GeneratedColumn<String> get icon => $composableBuilder(column: $table.icon, builder: (column) => column);
+  GeneratedColumn<String> get icon =>
+      $composableBuilder(column: $table.icon, builder: (column) => column);
 
-  GeneratedColumn<int> get color => $composableBuilder(column: $table.color, builder: (column) => column);
+  GeneratedColumn<int> get color =>
+      $composableBuilder(column: $table.color, builder: (column) => column);
 
-  GeneratedColumn<bool> get allDay => $composableBuilder(column: $table.allDay, builder: (column) => column);
+  GeneratedColumn<bool> get allDay =>
+      $composableBuilder(column: $table.allDay, builder: (column) => column);
 
   GeneratedColumn<int> get startMinute => $composableBuilder(
     column: $table.startMinute,
     builder: (column) => column,
   );
 
-  GeneratedColumn<int> get endMinute => $composableBuilder(column: $table.endMinute, builder: (column) => column);
+  GeneratedColumn<int> get endMinute =>
+      $composableBuilder(column: $table.endMinute, builder: (column) => column);
 
   GeneratedColumn<int> get breakMinutes => $composableBuilder(
     column: $table.breakMinutes,
     builder: (column) => column,
   );
 
-  GeneratedColumn<int> get payType => $composableBuilder(column: $table.payType, builder: (column) => column);
+  GeneratedColumn<int> get payType =>
+      $composableBuilder(column: $table.payType, builder: (column) => column);
 
-  GeneratedColumn<int> get payAmount => $composableBuilder(column: $table.payAmount, builder: (column) => column);
+  GeneratedColumn<int> get payAmount =>
+      $composableBuilder(column: $table.payAmount, builder: (column) => column);
 
-  GeneratedColumn<String> get location => $composableBuilder(column: $table.location, builder: (column) => column);
+  GeneratedColumn<String> get location =>
+      $composableBuilder(column: $table.location, builder: (column) => column);
 
-  GeneratedColumn<int> get sortOrder => $composableBuilder(column: $table.sortOrder, builder: (column) => column);
+  GeneratedColumn<int> get sortOrder =>
+      $composableBuilder(column: $table.sortOrder, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get updatedAt => $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 
   GeneratedColumn<int> get reminderOffset => $composableBuilder(
     column: $table.reminderOffset,
@@ -3276,9 +3468,12 @@ class $$ShiftTemplatesTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () => $$ShiftTemplatesTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () => $$ShiftTemplatesTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () => $$ShiftTemplatesTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () =>
+              $$ShiftTemplatesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ShiftTemplatesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ShiftTemplatesTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
@@ -3351,7 +3546,11 @@ class $$ShiftTemplatesTableTableManager
               .map(
                 (e) => (
                   e.readTable<$ShiftTemplatesTable, TemplateRow>(table),
-                  BaseReferences<_$AppDatabase, $ShiftTemplatesTable, TemplateRow>(db, table, e),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ShiftTemplatesTable,
+                    TemplateRow
+                  >(db, table, e),
                 ),
               )
               .toList(),
@@ -3392,6 +3591,9 @@ typedef $$ShiftsTableCreateCompanionBuilder =
       required int payAmount,
       required DateTime updatedAt,
       Value<int?> reminderOffset,
+      Value<String?> title,
+      Value<int?> color,
+      Value<String?> icon,
       Value<int> rowid,
     });
 typedef $$ShiftsTableUpdateCompanionBuilder =
@@ -3409,10 +3611,14 @@ typedef $$ShiftsTableUpdateCompanionBuilder =
       Value<int> payAmount,
       Value<DateTime> updatedAt,
       Value<int?> reminderOffset,
+      Value<String?> title,
+      Value<int?> color,
+      Value<String?> icon,
       Value<int> rowid,
     });
 
-class $$ShiftsTableFilterComposer extends Composer<_$AppDatabase, $ShiftsTable> {
+class $$ShiftsTableFilterComposer
+    extends Composer<_$AppDatabase, $ShiftsTable> {
   $$ShiftsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -3484,9 +3690,25 @@ class $$ShiftsTableFilterComposer extends Composer<_$AppDatabase, $ShiftsTable> 
     column: $table.reminderOffset,
     builder: (column) => ColumnFilters(column),
   );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get color => $composableBuilder(
+    column: $table.color,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get icon => $composableBuilder(
+    column: $table.icon,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
-class $$ShiftsTableOrderingComposer extends Composer<_$AppDatabase, $ShiftsTable> {
+class $$ShiftsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ShiftsTable> {
   $$ShiftsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -3558,9 +3780,25 @@ class $$ShiftsTableOrderingComposer extends Composer<_$AppDatabase, $ShiftsTable
     column: $table.reminderOffset,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get color => $composableBuilder(
+    column: $table.color,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get icon => $composableBuilder(
+    column: $table.icon,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
-class $$ShiftsTableAnnotationComposer extends Composer<_$AppDatabase, $ShiftsTable> {
+class $$ShiftsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ShiftsTable> {
   $$ShiftsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -3568,43 +3806,61 @@ class $$ShiftsTableAnnotationComposer extends Composer<_$AppDatabase, $ShiftsTab
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
 
   GeneratedColumn<String> get templateId => $composableBuilder(
     column: $table.templateId,
     builder: (column) => column,
   );
 
-  GeneratedColumn<int> get day => $composableBuilder(column: $table.day, builder: (column) => column);
+  GeneratedColumn<int> get day =>
+      $composableBuilder(column: $table.day, builder: (column) => column);
 
-  GeneratedColumn<bool> get allDay => $composableBuilder(column: $table.allDay, builder: (column) => column);
+  GeneratedColumn<bool> get allDay =>
+      $composableBuilder(column: $table.allDay, builder: (column) => column);
 
   GeneratedColumn<int> get startMinute => $composableBuilder(
     column: $table.startMinute,
     builder: (column) => column,
   );
 
-  GeneratedColumn<int> get endMinute => $composableBuilder(column: $table.endMinute, builder: (column) => column);
+  GeneratedColumn<int> get endMinute =>
+      $composableBuilder(column: $table.endMinute, builder: (column) => column);
 
   GeneratedColumn<int> get breakMinutes => $composableBuilder(
     column: $table.breakMinutes,
     builder: (column) => column,
   );
 
-  GeneratedColumn<String> get notes => $composableBuilder(column: $table.notes, builder: (column) => column);
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
 
-  GeneratedColumn<String> get location => $composableBuilder(column: $table.location, builder: (column) => column);
+  GeneratedColumn<String> get location =>
+      $composableBuilder(column: $table.location, builder: (column) => column);
 
-  GeneratedColumn<int> get payType => $composableBuilder(column: $table.payType, builder: (column) => column);
+  GeneratedColumn<int> get payType =>
+      $composableBuilder(column: $table.payType, builder: (column) => column);
 
-  GeneratedColumn<int> get payAmount => $composableBuilder(column: $table.payAmount, builder: (column) => column);
+  GeneratedColumn<int> get payAmount =>
+      $composableBuilder(column: $table.payAmount, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get updatedAt => $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 
   GeneratedColumn<int> get reminderOffset => $composableBuilder(
     column: $table.reminderOffset,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<int> get color =>
+      $composableBuilder(column: $table.color, builder: (column) => column);
+
+  GeneratedColumn<String> get icon =>
+      $composableBuilder(column: $table.icon, builder: (column) => column);
 }
 
 class $$ShiftsTableTableManager
@@ -3627,9 +3883,12 @@ class $$ShiftsTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () => $$ShiftsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () => $$ShiftsTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () => $$ShiftsTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () =>
+              $$ShiftsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ShiftsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ShiftsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
@@ -3645,6 +3904,9 @@ class $$ShiftsTableTableManager
                 Value<int> payAmount = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int?> reminderOffset = const Value.absent(),
+                Value<String?> title = const Value.absent(),
+                Value<int?> color = const Value.absent(),
+                Value<String?> icon = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ShiftsCompanion(
                 id: id,
@@ -3660,6 +3922,9 @@ class $$ShiftsTableTableManager
                 payAmount: payAmount,
                 updatedAt: updatedAt,
                 reminderOffset: reminderOffset,
+                title: title,
+                color: color,
+                icon: icon,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -3677,6 +3942,9 @@ class $$ShiftsTableTableManager
                 required int payAmount,
                 required DateTime updatedAt,
                 Value<int?> reminderOffset = const Value.absent(),
+                Value<String?> title = const Value.absent(),
+                Value<int?> color = const Value.absent(),
+                Value<String?> icon = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ShiftsCompanion.insert(
                 id: id,
@@ -3692,6 +3960,9 @@ class $$ShiftsTableTableManager
                 payAmount: payAmount,
                 updatedAt: updatedAt,
                 reminderOffset: reminderOffset,
+                title: title,
+                color: color,
+                icon: icon,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -3758,7 +4029,8 @@ typedef $$EventsTableUpdateCompanionBuilder =
       Value<int> rowid,
     });
 
-class $$EventsTableFilterComposer extends Composer<_$AppDatabase, $EventsTable> {
+class $$EventsTableFilterComposer
+    extends Composer<_$AppDatabase, $EventsTable> {
   $$EventsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -3827,7 +4099,8 @@ class $$EventsTableFilterComposer extends Composer<_$AppDatabase, $EventsTable> 
   );
 }
 
-class $$EventsTableOrderingComposer extends Composer<_$AppDatabase, $EventsTable> {
+class $$EventsTableOrderingComposer
+    extends Composer<_$AppDatabase, $EventsTable> {
   $$EventsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -3896,7 +4169,8 @@ class $$EventsTableOrderingComposer extends Composer<_$AppDatabase, $EventsTable
   );
 }
 
-class $$EventsTableAnnotationComposer extends Composer<_$AppDatabase, $EventsTable> {
+class $$EventsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $EventsTable> {
   $$EventsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -3904,30 +4178,40 @@ class $$EventsTableAnnotationComposer extends Composer<_$AppDatabase, $EventsTab
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<int> get day => $composableBuilder(column: $table.day, builder: (column) => column);
+  GeneratedColumn<int> get day =>
+      $composableBuilder(column: $table.day, builder: (column) => column);
 
-  GeneratedColumn<String> get title => $composableBuilder(column: $table.title, builder: (column) => column);
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
 
-  GeneratedColumn<bool> get allDay => $composableBuilder(column: $table.allDay, builder: (column) => column);
+  GeneratedColumn<bool> get allDay =>
+      $composableBuilder(column: $table.allDay, builder: (column) => column);
 
   GeneratedColumn<int> get startMinute => $composableBuilder(
     column: $table.startMinute,
     builder: (column) => column,
   );
 
-  GeneratedColumn<int> get endMinute => $composableBuilder(column: $table.endMinute, builder: (column) => column);
+  GeneratedColumn<int> get endMinute =>
+      $composableBuilder(column: $table.endMinute, builder: (column) => column);
 
-  GeneratedColumn<String> get notes => $composableBuilder(column: $table.notes, builder: (column) => column);
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
 
-  GeneratedColumn<String> get location => $composableBuilder(column: $table.location, builder: (column) => column);
+  GeneratedColumn<String> get location =>
+      $composableBuilder(column: $table.location, builder: (column) => column);
 
-  GeneratedColumn<int> get payType => $composableBuilder(column: $table.payType, builder: (column) => column);
+  GeneratedColumn<int> get payType =>
+      $composableBuilder(column: $table.payType, builder: (column) => column);
 
-  GeneratedColumn<int> get payAmount => $composableBuilder(column: $table.payAmount, builder: (column) => column);
+  GeneratedColumn<int> get payAmount =>
+      $composableBuilder(column: $table.payAmount, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get updatedAt => $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 
   GeneratedColumn<int> get reminderOffset => $composableBuilder(
     column: $table.reminderOffset,
@@ -3955,9 +4239,12 @@ class $$EventsTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () => $$EventsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () => $$EventsTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () => $$EventsTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () =>
+              $$EventsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$EventsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$EventsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
@@ -4072,7 +4359,8 @@ typedef $$AttachmentsTableUpdateCompanionBuilder =
       Value<int> rowid,
     });
 
-class $$AttachmentsTableFilterComposer extends Composer<_$AppDatabase, $AttachmentsTable> {
+class $$AttachmentsTableFilterComposer
+    extends Composer<_$AppDatabase, $AttachmentsTable> {
   $$AttachmentsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -4116,7 +4404,8 @@ class $$AttachmentsTableFilterComposer extends Composer<_$AppDatabase, $Attachme
   );
 }
 
-class $$AttachmentsTableOrderingComposer extends Composer<_$AppDatabase, $AttachmentsTable> {
+class $$AttachmentsTableOrderingComposer
+    extends Composer<_$AppDatabase, $AttachmentsTable> {
   $$AttachmentsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -4160,7 +4449,8 @@ class $$AttachmentsTableOrderingComposer extends Composer<_$AppDatabase, $Attach
   );
 }
 
-class $$AttachmentsTableAnnotationComposer extends Composer<_$AppDatabase, $AttachmentsTable> {
+class $$AttachmentsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AttachmentsTable> {
   $$AttachmentsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -4168,19 +4458,26 @@ class $$AttachmentsTableAnnotationComposer extends Composer<_$AppDatabase, $Atta
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get ownerType => $composableBuilder(column: $table.ownerType, builder: (column) => column);
+  GeneratedColumn<String> get ownerType =>
+      $composableBuilder(column: $table.ownerType, builder: (column) => column);
 
-  GeneratedColumn<String> get ownerId => $composableBuilder(column: $table.ownerId, builder: (column) => column);
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
 
-  GeneratedColumn<String> get name => $composableBuilder(column: $table.name, builder: (column) => column);
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
 
-  GeneratedColumn<String> get path => $composableBuilder(column: $table.path, builder: (column) => column);
+  GeneratedColumn<String> get path =>
+      $composableBuilder(column: $table.path, builder: (column) => column);
 
-  GeneratedColumn<int> get size => $composableBuilder(column: $table.size, builder: (column) => column);
+  GeneratedColumn<int> get size =>
+      $composableBuilder(column: $table.size, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
 }
 
 class $$AttachmentsTableTableManager
@@ -4206,9 +4503,12 @@ class $$AttachmentsTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () => $$AttachmentsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () => $$AttachmentsTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () => $$AttachmentsTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () =>
+              $$AttachmentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AttachmentsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AttachmentsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
@@ -4253,7 +4553,11 @@ class $$AttachmentsTableTableManager
               .map(
                 (e) => (
                   e.readTable<$AttachmentsTable, AttachmentRow>(table),
-                  BaseReferences<_$AppDatabase, $AttachmentsTable, AttachmentRow>(db, table, e),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $AttachmentsTable,
+                    AttachmentRow
+                  >(db, table, e),
                 ),
               )
               .toList(),
@@ -4294,7 +4598,8 @@ typedef $$SettingsTableUpdateCompanionBuilder =
       Value<int> rowid,
     });
 
-class $$SettingsTableFilterComposer extends Composer<_$AppDatabase, $SettingsTable> {
+class $$SettingsTableFilterComposer
+    extends Composer<_$AppDatabase, $SettingsTable> {
   $$SettingsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -4318,7 +4623,8 @@ class $$SettingsTableFilterComposer extends Composer<_$AppDatabase, $SettingsTab
   );
 }
 
-class $$SettingsTableOrderingComposer extends Composer<_$AppDatabase, $SettingsTable> {
+class $$SettingsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SettingsTable> {
   $$SettingsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -4342,7 +4648,8 @@ class $$SettingsTableOrderingComposer extends Composer<_$AppDatabase, $SettingsT
   );
 }
 
-class $$SettingsTableAnnotationComposer extends Composer<_$AppDatabase, $SettingsTable> {
+class $$SettingsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SettingsTable> {
   $$SettingsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -4350,11 +4657,14 @@ class $$SettingsTableAnnotationComposer extends Composer<_$AppDatabase, $Setting
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get key => $composableBuilder(column: $table.key, builder: (column) => column);
+  GeneratedColumn<String> get key =>
+      $composableBuilder(column: $table.key, builder: (column) => column);
 
-  GeneratedColumn<String> get value => $composableBuilder(column: $table.value, builder: (column) => column);
+  GeneratedColumn<String> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get updatedAt => $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 }
 
 class $$SettingsTableTableManager
@@ -4380,9 +4690,12 @@ class $$SettingsTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () => $$SettingsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () => $$SettingsTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () => $$SettingsTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () =>
+              $$SettingsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SettingsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SettingsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> key = const Value.absent(),
@@ -4442,9 +4755,14 @@ typedef $$SettingsTableProcessedTableManager =
 class $AppDatabaseManager {
   final _$AppDatabase _db;
   $AppDatabaseManager(this._db);
-  $$ShiftTemplatesTableTableManager get shiftTemplates => $$ShiftTemplatesTableTableManager(_db, _db.shiftTemplates);
-  $$ShiftsTableTableManager get shifts => $$ShiftsTableTableManager(_db, _db.shifts);
-  $$EventsTableTableManager get events => $$EventsTableTableManager(_db, _db.events);
-  $$AttachmentsTableTableManager get attachments => $$AttachmentsTableTableManager(_db, _db.attachments);
-  $$SettingsTableTableManager get settings => $$SettingsTableTableManager(_db, _db.settings);
+  $$ShiftTemplatesTableTableManager get shiftTemplates =>
+      $$ShiftTemplatesTableTableManager(_db, _db.shiftTemplates);
+  $$ShiftsTableTableManager get shifts =>
+      $$ShiftsTableTableManager(_db, _db.shifts);
+  $$EventsTableTableManager get events =>
+      $$EventsTableTableManager(_db, _db.events);
+  $$AttachmentsTableTableManager get attachments =>
+      $$AttachmentsTableTableManager(_db, _db.attachments);
+  $$SettingsTableTableManager get settings =>
+      $$SettingsTableTableManager(_db, _db.settings);
 }

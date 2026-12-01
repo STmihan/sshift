@@ -17,6 +17,7 @@ class StoredSettingsRepository implements SettingsRepository {
   static const _autoCheckUpdates = 'autoCheckUpdates';
   static const _updateChannel = 'updateChannel';
   static const _notificationsEnabled = 'notificationsEnabled';
+  static const _compactCalendar = 'compactCalendar';
 
   final SettingsStore _store;
 
@@ -39,6 +40,7 @@ class StoredSettingsRepository implements SettingsRepository {
         orElse: () => UpdateChannel.stable,
       ),
       notificationsEnabled: _store.getBool(_notificationsEnabled) ?? true,
+      compactCalendar: _store.getBool(_compactCalendar) ?? AppSettings.defaultCompactCalendar,
     );
   }
 
@@ -55,5 +57,6 @@ class StoredSettingsRepository implements SettingsRepository {
     await _store.setBool(_autoCheckUpdates, value: settings.autoCheckUpdates);
     await _store.setString(_updateChannel, settings.updateChannel.name);
     await _store.setBool(_notificationsEnabled, value: settings.notificationsEnabled);
+    await _store.setBool(_compactCalendar, value: settings.compactCalendar);
   }
 }

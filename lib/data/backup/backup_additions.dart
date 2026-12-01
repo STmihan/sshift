@@ -4,6 +4,7 @@ import '../../core/utils/dates.dart';
 import '../../domain/models/attachment_owner_type.dart';
 import '../../domain/models/backup_snapshot.dart';
 import '../../domain/models/calendar_event.dart';
+import '../../domain/models/shift.dart';
 import '../../domain/models/shift_template.dart';
 
 BackupSnapshot backupAdditions({required BackupSnapshot backup, required BackupSnapshot local}) {
@@ -32,11 +33,15 @@ BackupSnapshot backupAdditions({required BackupSnapshot backup, required BackupS
 
   newTemplates.sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
 
+  final templateTitles = {
+    for (final t in [...local.templates, ...newTemplates]) t.id: t.title,
+  };
   final shiftIds = {for (final s in local.shifts) s.id};
-  final takenDays = {for (final s in local.shifts) (s.templateId, dayKey(s.day))};
+  final shiftKeys = {for (final s in local.shifts) _shiftKey(s, s.templateId, templateTitles[s.templateId])};
   final shifts = [
     for (final s in backup.shifts)
-      if (!shiftIds.contains(s.id) && takenDays.add((templateIdMap[s.templateId]!, dayKey(s.day))))
+      if (!shiftIds.contains(s.id) &&
+          shiftKeys.add(_shiftKey(s, templateIdMap[s.templateId]!, templateTitles[templateIdMap[s.templateId]!])))
         s.copyWith(templateId: templateIdMap[s.templateId]),
   ];
   final eventIds = {for (final e in local.events) e.id};
@@ -73,6 +78,17 @@ Object _templateContent(ShiftTemplate t) {
     t.defaultPay,
     t.location,
     t.reminder,
+  );
+}
+
+Object _shiftKey(Shift s, String templateId, String? templateTitle) {
+  return (
+    templateId,
+    dayKey(s.day),
+    s.allDay,
+    s.allDay ? 0 : s.startMinute,
+    s.allDay ? 0 : s.endMinute,
+    s.title ?? templateTitle,
   );
 }
 

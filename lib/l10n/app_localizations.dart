@@ -404,6 +404,30 @@ abstract class AppLocalizations {
   /// **'Can\'t open the file'**
   String get openFileFailed;
 
+  /// No description provided for @deleteShiftsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Delete shift?} other{Delete shifts?}}'**
+  String deleteShiftsTitle(int count);
+
+  /// No description provided for @deleteShiftsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Its own title, icon, color, notes and files will be deleted too.} other{All shifts of this type on this day will be deleted with their notes and files.}}'**
+  String deleteShiftsBody(int count);
+
+  /// No description provided for @deleteEventTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete event?'**
+  String get deleteEventTitle;
+
+  /// No description provided for @deleteEntryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its notes and files will be deleted too. This can\'t be undone.'**
+  String get deleteEntryBody;
+
   /// No description provided for @deleteShiftTypeTitle.
   ///
   /// In en, this message translates to:
@@ -553,6 +577,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Currency'**
   String get currency;
+
+  /// No description provided for @compactMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact mode'**
+  String get compactMode;
 
   /// No description provided for @system.
   ///
@@ -962,17 +992,11 @@ abstract class AppLocalizations {
   /// **'All shift types, shifts, events and files will be deleted from this device. This can\'t be undone. Settings will stay.'**
   String get dataDeleteAllBody;
 
-  /// No description provided for @yes.
+  /// No description provided for @deleteCountdown.
   ///
   /// In en, this message translates to:
-  /// **'Yes'**
-  String get yes;
-
-  /// No description provided for @yesCountdown.
-  ///
-  /// In en, this message translates to:
-  /// **'Yes ({seconds})'**
-  String yesCountdown(int seconds);
+  /// **'Delete ({seconds})'**
+  String deleteCountdown(int seconds);
 
   /// No description provided for @dataDeleted.
   ///

@@ -9,6 +9,8 @@ import 'generated/schema_v2.dart' as v2;
 import 'generated/schema_v3.dart' as v3;
 import 'generated/schema_v4.dart' as v4;
 import 'generated/schema_v5.dart' as v5;
+import 'generated/schema_v6.dart' as v6;
+import 'generated/schema_v7.dart' as v7;
 
 const _updatedAt = 1792000000;
 
@@ -274,5 +276,123 @@ void main() {
         expect(await newDb.select(newDb.settings).get(), isEmpty);
       },
     );
+  });
+
+  test('users on schema v5 keep their shifts without own title and color', () async {
+    await verifier.testWithDataIntegrity(
+      oldVersion: 5,
+      newVersion: 6,
+      createOld: v5.DatabaseAtV5.new,
+      createNew: v6.DatabaseAtV6.new,
+      openTestedDatabase: AppDatabase.new,
+      createItems: (batch, oldDb) {
+        batch.insert(
+          oldDb.shifts,
+          const v5.ShiftsData(
+            id: 's1',
+            templateId: 't1',
+            day: 20261022,
+            allDay: 0,
+            startMinute: 600,
+            endMinute: 1260,
+            breakMinutes: 30,
+            notes: 'Notes',
+            location: 'Office',
+            payType: 1,
+            payAmount: 350000,
+            updatedAt: _updatedAt,
+            reminderOffset: -60,
+          ),
+        );
+      },
+      validateItems: (newDb) async {
+        final shift = (await newDb.select(newDb.shifts).get()).single;
+
+        expect(shift.notes, 'Notes');
+        expect(shift.payAmount, 350000);
+        expect(shift.reminderOffset, -60);
+        expect(shift.title, isNull);
+        expect(shift.color, isNull);
+      },
+    );
+  });
+
+  test('users on schema v6 keep own titles and colors and get no own icon', () async {
+    await verifier.testWithDataIntegrity(
+      oldVersion: 6,
+      newVersion: 7,
+      createOld: v6.DatabaseAtV6.new,
+      createNew: v7.DatabaseAtV7.new,
+      openTestedDatabase: AppDatabase.new,
+      createItems: (batch, oldDb) {
+        batch.insert(
+          oldDb.shifts,
+          const v6.ShiftsData(
+            id: 's1',
+            templateId: 't1',
+            day: 20261022,
+            allDay: 0,
+            startMinute: 600,
+            endMinute: 1260,
+            breakMinutes: 30,
+            notes: 'Notes',
+            location: 'Office',
+            payType: 1,
+            payAmount: 350000,
+            updatedAt: _updatedAt,
+            title: 'Extra',
+            color: 1,
+          ),
+        );
+      },
+      validateItems: (newDb) async {
+        final shift = (await newDb.select(newDb.shifts).get()).single;
+
+        expect((shift.title, shift.color), ('Extra', 1));
+        expect(shift.notes, 'Notes');
+        expect(shift.icon, isNull);
+      },
+    );
+  });
+
+  group('interrupted v5 to v6 upgrade', () {
+    const insertShift =
+        "INSERT INTO shifts (id, template_id, day, all_day, start_minute, end_minute, break_minutes, notes, location, pay_type, pay_amount, updated_at, reminder_offset) VALUES ('s1', 't1', 20261022, 0, 600, 1260, 30, 'Notes', 'Office', 1, 350000, $_updatedAt, -60)";
+
+    Future<void> expectOpensWithDataIntact(InitializedSchema schema) async {
+      final db = AppDatabase(schema.newConnection());
+      final shift = (await db.select(db.shifts).get()).single;
+
+      expect(shift.notes, 'Notes');
+      expect(shift.payAmount, 350000);
+      expect(shift.reminderOffset, -60);
+      expect(shift.title, isNull);
+      expect(shift.color, isNull);
+      await db.close();
+
+      final version = schema.rawDatabase.select('PRAGMA user_version').single.values.single;
+      expect(version, GeneratedHelper.versions.last);
+    }
+
+    test('title column already added', () async {
+      final schema = await verifier.schemaAt(5);
+      schema.rawDatabase
+        ..execute(insertShift)
+        ..execute('ALTER TABLE shifts ADD COLUMN title TEXT NULL');
+      expect(schema.rawDatabase.select('PRAGMA user_version').single.values.single, 5);
+
+      await expectOpensWithDataIntact(schema);
+    });
+
+    test('title and color columns already added', () async {
+      final schema = await verifier.schemaAt(5);
+      schema.rawDatabase
+        ..execute(insertShift)
+        ..execute('ALTER TABLE shifts ADD COLUMN title TEXT NULL')
+        ..execute('ALTER TABLE shifts ADD COLUMN color INTEGER NULL');
+      expect(schema.rawDatabase.select('PRAGMA user_version').single.values.single, 5);
+
+      await expectOpensWithDataIntact(schema);
+    });
   });
 }

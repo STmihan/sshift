@@ -22,6 +22,8 @@ class ShiftTemplate with TimeSpan {
     this.reminder,
   });
 
+  static const maxIconLength = 3;
+
   final String id;
   final String title;
   final String icon;

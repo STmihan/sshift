@@ -6,11 +6,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/shell/nav_bar_metrics.dart';
 import '../../core/theme/dimensions.dart';
 import '../../core/utils/dates.dart';
+import '../../core/widgets/confirm_delete_sheet.dart';
 import '../../core/widgets/month_picker/month_picker.dart';
+import '../../l10n/app_localizations.dart';
 import '../schedule/day_range.dart';
 import '../schedule/schedule_actions.dart';
 import '../schedule/schedule_providers.dart';
 import '../templates/templates_providers.dart';
+import 'layout/month_layout.dart';
 import 'state/calendar_focus_controller.dart';
 import 'state/first_day_of_week_provider.dart';
 import 'state/paint_mode_controller.dart';
@@ -146,8 +149,18 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     final template = ref.read(templatesByIdProvider)[paint.templateId];
 
     if (template != null) {
-      await ref.read(scheduleActionsProvider).toggleShift(template, day);
+      await ref.read(scheduleActionsProvider).toggleShift(template, day, confirmRemoval: _confirmRemoval);
     }
+  }
+
+  Future<bool> _confirmRemoval(int count) async {
+    if (!mounted) {
+      return false;
+    }
+
+    final l = AppLocalizations.of(context);
+
+    return confirmDelete(context, title: l.deleteShiftsTitle(count), body: l.deleteShiftsBody(count));
   }
 
   void _togglePaint() {
@@ -202,10 +215,11 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                   itemBuilder: (context, index) => LayoutBuilder(
                     builder: (context, constraints) => SingleChildScrollView(
                       physics: const NeverScrollableScrollPhysics(),
-                      padding: EdgeInsets.fromLTRB(6, 0, 6, bottomReserve),
+                      padding: EdgeInsets.fromLTRB(gridMargin, 0, gridMargin, bottomReserve),
                       child: MonthGrid(
                         month: _monthAt(index),
                         firstDayOfWeek: firstDayOfWeek,
+                        availableWidth: constraints.maxWidth - 2 * gridMargin,
                         availableHeight: constraints.maxHeight - bottomReserve,
                         onDayTap: _onDayTap,
                       ),

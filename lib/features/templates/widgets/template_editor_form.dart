@@ -10,7 +10,8 @@ import '../../../core/theme/theme_context.dart';
 import '../../../core/utils/initials.dart';
 import '../../../core/widgets/centered_content.dart';
 import '../../../core/widgets/circle_button.dart';
-import '../../../core/widgets/confirm_delete_dialog.dart';
+import '../../../core/widgets/color_picker.dart';
+import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/group_card.dart';
 import '../../../core/widgets/inline_text_field.dart';
 import '../../../core/widgets/pill_button.dart';
@@ -23,7 +24,6 @@ import '../../entries/widgets/pay/pay_editor.dart';
 import '../../entries/widgets/time_fields.dart';
 import '../../reminders/reminder_permission.dart';
 import '../../settings/settings_controller.dart';
-import 'color_picker.dart';
 
 class TemplateEditorForm extends ConsumerStatefulWidget {
   const TemplateEditorForm({required this.template, required this.newSortOrder, super.key});
@@ -38,8 +38,6 @@ class TemplateEditorForm extends ConsumerStatefulWidget {
 }
 
 class _TemplateEditorFormState extends ConsumerState<TemplateEditorForm> {
-  static const _maxIconLength = 3;
-
   late ShiftTemplate _draft =
       widget.template ??
       ShiftTemplate(
@@ -157,7 +155,7 @@ class _TemplateEditorFormState extends ConsumerState<TemplateEditorForm> {
                           InlineTextField(
                             controller: _icon,
                             hint: l.icon,
-                            maxLength: _maxIconLength,
+                            maxLength: ShiftTemplate.maxIconLength,
                             textCapitalization: TextCapitalization.characters,
                             onChanged: (_) => setState(() => _iconEdited = true),
                           ),

@@ -36,4 +36,19 @@ void main() {
     expect(planned.first.title, 'Party');
     expect(planned.last.title, 'Day');
   });
+
+  test('uses the own title of a shift', () {
+    final shift = shiftOn(
+      DateTime(2026, 10, 24),
+    ).copyWith(title: () => 'Extra', reminder: () => const Reminder.beforeStart(30));
+    final planned = planReminders(
+      shifts: [shift],
+      events: const [],
+      templates: {'t1': template},
+      now: now,
+      limit: 1,
+    );
+
+    expect(planned.single.title, 'Extra');
+  });
 }

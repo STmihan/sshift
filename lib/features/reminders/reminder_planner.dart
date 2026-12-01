@@ -1,6 +1,7 @@
 import '../../domain/models/calendar_event.dart';
 import '../../domain/models/shift.dart';
 import '../../domain/models/shift_template.dart';
+import '../schedule/shift_appearance.dart';
 import 'pending_reminder.dart';
 
 List<PendingReminder> planReminders({
@@ -20,7 +21,7 @@ List<PendingReminder> planReminders({
         PendingReminder(
           at: reminder.triggerFor(shift.day, allDay: shift.allDay, startMinute: shift.startMinute),
           day: shift.day,
-          title: templates[shift.templateId]?.title,
+          title: ShiftAppearance.of(shift, templates).title,
           allDay: shift.allDay,
           startMinute: shift.startMinute,
           endMinute: shift.endMinute,

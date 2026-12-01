@@ -19,6 +19,7 @@ class Palette extends ThemeExtension<Palette> {
     required this.event,
     required this.onEvent,
     required this.danger,
+    required this.onDanger,
     required this.positive,
     required this.shadow,
     required this.barrier,
@@ -43,6 +44,7 @@ class Palette extends ThemeExtension<Palette> {
     event: Color(0xFF2196F3),
     onEvent: Color(0xFFFFFFFF),
     danger: Color(0xFFE5484D),
+    onDanger: Color(0xFFFFFFFF),
     positive: Color(0xFF2E9D6A),
     shadow: Color(0xFF000000),
     barrier: Color(0x59000000),
@@ -67,6 +69,7 @@ class Palette extends ThemeExtension<Palette> {
     event: Color(0xFF42A5F5),
     onEvent: Color(0xFFFFFFFF),
     danger: Color(0xFFFF6369),
+    onDanger: Color(0xFF1C1C1F),
     positive: Color(0xFF4CC38A),
     shadow: Color(0xFF000000),
     barrier: Color(0x80000000),
@@ -90,6 +93,7 @@ class Palette extends ThemeExtension<Palette> {
   final Color event;
   final Color onEvent;
   final Color danger;
+  final Color onDanger;
   final Color positive;
   final Color shadow;
   final Color barrier;
@@ -128,6 +132,7 @@ class Palette extends ThemeExtension<Palette> {
       event: l(event, other.event),
       onEvent: l(onEvent, other.onEvent),
       danger: l(danger, other.danger),
+      onDanger: l(onDanger, other.onDanger),
       positive: l(positive, other.positive),
       shadow: l(shadow, other.shadow),
       barrier: l(barrier, other.barrier),

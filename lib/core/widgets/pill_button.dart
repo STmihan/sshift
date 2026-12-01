@@ -3,18 +3,30 @@ import 'package:flutter/material.dart';
 import '../theme/theme_context.dart';
 
 class PillButton extends StatelessWidget {
-  const PillButton({required this.label, required this.onTap, this.filled = true, this.icon, super.key});
+  const PillButton({
+    required this.label,
+    required this.onTap,
+    this.filled = true,
+    this.destructive = false,
+    this.icon,
+    super.key,
+  });
 
   final String label;
   final VoidCallback? onTap;
   final bool filled;
+  final bool destructive;
   final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    final background = filled ? p.accent : p.card;
-    final foreground = filled ? p.onAccent : p.text;
+    final (background, foreground) = switch ((filled, destructive)) {
+      (true, false) => (p.accent, p.onAccent),
+      (true, true) => (p.danger, p.onDanger),
+      (false, false) => (p.card, p.text),
+      (false, true) => (p.card, p.danger),
+    };
 
     return Material(
       color: onTap == null ? background.withValues(alpha: 0.4) : background,
