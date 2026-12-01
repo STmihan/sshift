@@ -126,9 +126,12 @@ Local records always win: nothing local is changed or deleted. `backupAdditions`
 - **Shift type** — skipped when its id exists locally, or when a local type has identical content (all fields except
   id, `sortOrder` and `updatedAt`). In the second case the backup's shifts are re-pointed to the local type.
   New types keep their relative order and are appended after the local ones (`sortOrder` = local max + 1, …).
-- **Shift** — skipped when its id exists locally, or when that day already has a shift of the same type (after the
-  re-pointing above). Paint mode treats "one shift of a type per day" as a rule (`toggleShift`), and a second one
-  would double the earnings in reports. The same rule removes duplicates inside the backup itself.
+- **Shift** — skipped when its id exists locally, or when a shift (local, or already taken from this backup) has the
+  same key: shift type (after the re-pointing above), day, all-day flag, start and end minute (ignored for all-day
+  shifts) and own title (`null` means "as in the type", so it equals a title identical to the type's). Color, notes,
+  pay, location, break and reminder are not part of the key. Two shifts of one type on a day (for example morning
+  and evening, added via the day popover) are legitimate, so they both survive; losing a shift is worse than a
+  visible duplicate, which the user can delete. The same key removes duplicates inside the backup itself.
 - **Event** — skipped when its id exists locally, or when a local event has identical content (day, title, time,
   notes, location, pay, reminder; `updatedAt` is ignored). Several different events on one day are fine.
 - **Attachment** — imported only for shifts/events added by this merge; a local record keeps its own files.
@@ -177,6 +180,11 @@ immutable object, so it crosses the isolate boundary with its type intact.
 `test/data/drift_backup_repository_test.dart` covers the round trip (rows and file bytes), export without files,
 skipping draft attachments, and rejection of non-zip files, newer versions, broken references, missing attachment
 files and path-like ids, checking that a rejected import leaves rows and files untouched. It also covers merge
-(local records kept, only new added, sort order appended, same-day shift skipped, identical shift type reused,
-identical event skipped, second merge adds nothing) and `deleteAll`. `test/core/widgets/delayed_confirm_dialog_test.dart`
-checks the 5-second countdown.
+(local records kept, only new added, sort order appended, a shift with the same key skipped, a second shift of one
+type on a day kept, identical shift type reused, identical event skipped, second merge adds nothing) and `deleteAll`.
+`test/core/widgets/delayed_confirm_dialog_test.dart` checks the 5-second countdown.
+
+`test/data/backup_additions_test.dart` tests the pure merge function: morning and evening shifts of one type on one day
+both survive, the same time with a different own title survives, an own title equal to the type's title counts as the
+same shift, the same key with different color, notes or pay is skipped, all-day shifts with different minutes are equal,
+duplicates inside a backup after type re-pointing are removed, and a second merge adds nothing.

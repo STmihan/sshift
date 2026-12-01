@@ -382,7 +382,7 @@ void main() {
     expect(imported.sortOrder, 5);
   });
 
-  test('merge skips a shift when the day already has a shift of that type', () async {
+  test('merge skips a shift that matches a local one under another id', () async {
     await seed();
     final path = await backup.export(includeAttachments: true, appVersion: _appVersion);
 
@@ -393,6 +393,18 @@ void main() {
     expect(written.shifts, 0);
     expect(written.attachments, 0);
     expect((await db.select(db.shifts).get()).map((s) => s.id), ['s2']);
+  });
+
+  test('merge keeps a second shift of the same type on a day', () async {
+    await seed();
+    final path = await backup.export(includeAttachments: false, appVersion: _appVersion);
+
+    await schedule.deleteShift('s1');
+    await schedule.upsertShift(_shift('s2', 't1').copyWith(startMinute: 20 * 60, endMinute: 23 * 60));
+    final written = await backup.restore(path, BackupImportMode.merge);
+
+    expect(written.shifts, 1);
+    expect((await db.select(db.shifts).get()).map((s) => s.id), unorderedEquals(['s1', 's2']));
   });
 
   test('merging the same backup twice adds nothing the second time', () async {
