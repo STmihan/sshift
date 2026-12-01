@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logger.dart';
-import '../../../core/widgets/delayed_confirm_dialog.dart';
+import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../data/data_providers.dart';
 import '../../../l10n/app_localizations.dart';
 
@@ -11,7 +11,7 @@ const _confirmDelay = Duration(seconds: 5);
 Future<void> deleteAllData(BuildContext context, WidgetRef ref) async {
   final l = AppLocalizations.of(context);
   final messenger = ScaffoldMessenger.of(context);
-  final confirmed = await confirmWithDelay(
+  final confirmed = await confirmDelete(
     context,
     title: l.dataDeleteAllTitle,
     body: l.dataDeleteAllBody,

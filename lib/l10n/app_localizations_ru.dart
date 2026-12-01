@@ -207,6 +207,12 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get deleteEventTitle => 'Удалить событие?';
+
+  @override
+  String get deleteEntryBody => 'Заметки и файлы тоже удалятся. Вернуть их нельзя.';
+
+  @override
   String get deleteShiftTypeTitle => 'Удалить тип смены?';
 
   @override
@@ -570,11 +576,8 @@ class AppLocalizationsRu extends AppLocalizations {
       'Все типы смен, смены, события и файлы будут удалены с этого устройства без возможности восстановления. Настройки останутся.';
 
   @override
-  String get yes => 'Да';
-
-  @override
-  String yesCountdown(int seconds) {
-    return 'Да ($seconds)';
+  String deleteCountdown(int seconds) {
+    return 'Удалить ($seconds)';
   }
 
   @override

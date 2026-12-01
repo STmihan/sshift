@@ -10,7 +10,7 @@ import '../../../core/theme/theme_context.dart';
 import '../../../core/utils/initials.dart';
 import '../../../core/widgets/centered_content.dart';
 import '../../../core/widgets/circle_button.dart';
-import '../../../core/widgets/confirm_delete_dialog.dart';
+import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/group_card.dart';
 import '../../../core/widgets/inline_text_field.dart';
 import '../../../core/widgets/pill_button.dart';

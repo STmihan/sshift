@@ -60,6 +60,8 @@
 
   "deleteShiftsTitle": "{count, plural, =1{Удалить смену?} other{Удалить смены?}}",
   "deleteShiftsBody": "{count, plural, =1{Вместе с ней удалятся её название, цвет, заметки и файлы.} other{Удалятся все смены этого типа за этот день вместе с заметками и файлами.}}",
+  "deleteEventTitle": "Удалить событие?",
+  "deleteEntryBody": "Заметки и файлы тоже удалятся. Вернуть их нельзя.",
   "deleteShiftTypeTitle": "Удалить тип смены?",
   "deleteShiftTypeBody": "Все смены этого типа также будут удалены из календаря.",
 
@@ -158,8 +160,7 @@
   "dataDeleteAll": "Удалить все данные",
   "dataDeleteAllTitle": "Удалить все данные?",
   "dataDeleteAllBody": "Все типы смен, смены, события и файлы будут удалены с этого устройства без возможности восстановления. Настройки останутся.",
-  "yes": "Да",
-  "yesCountdown": "Да ({seconds})",
+  "deleteCountdown": "Удалить ({seconds})",
   "dataDeleted": "Все данные удалены",
   "dataDeleteFailed": "Не удалось удалить данные"
 }

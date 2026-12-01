@@ -7,6 +7,7 @@ import '../../core/logger.dart';
 import '../../core/theme/theme_context.dart';
 import '../../core/utils/formatters.dart';
 import '../../core/widgets/app_sheet.dart';
+import '../../core/widgets/confirm_delete_sheet.dart';
 import '../../core/widgets/inline_text_field.dart';
 import '../../core/widgets/shift_avatar.dart';
 import '../../data/data_providers.dart';
@@ -105,6 +106,12 @@ class _ShiftSheetState extends ConsumerState<ShiftSheet> {
   }
 
   Future<void> _delete() async {
+    final l = AppLocalizations.of(context);
+
+    if (!await confirmDelete(context, title: l.deleteShiftsTitle(1), body: l.deleteEntryBody)) {
+      return;
+    }
+
     await ref.read(scheduleRepositoryProvider).deleteShift(_draft.id);
     talker.info('Shift deleted: ${_draft.id}');
 

@@ -207,6 +207,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get deleteEventTitle => 'Delete event?';
+
+  @override
+  String get deleteEntryBody => 'Its notes and files will be deleted too. This can\'t be undone.';
+
+  @override
   String get deleteShiftTypeTitle => 'Delete shift type?';
 
   @override
@@ -560,11 +566,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'All shift types, shifts, events and files will be deleted from this device. This can\'t be undone. Settings will stay.';
 
   @override
-  String get yes => 'Yes';
-
-  @override
-  String yesCountdown(int seconds) {
-    return 'Yes ($seconds)';
+  String deleteCountdown(int seconds) {
+    return 'Delete ($seconds)';
   }
 
   @override

@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/shell/nav_bar_metrics.dart';
 import '../../core/theme/dimensions.dart';
 import '../../core/utils/dates.dart';
-import '../../core/widgets/confirm_delete_dialog.dart';
+import '../../core/widgets/confirm_delete_sheet.dart';
 import '../../core/widgets/month_picker/month_picker.dart';
 import '../../l10n/app_localizations.dart';
 import '../schedule/day_range.dart';

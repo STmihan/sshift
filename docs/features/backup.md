@@ -144,8 +144,8 @@ always removed.
 
 ## Delete all data
 
-"Delete all data" (red row) opens a confirmation dialog whose "Yes" button stays disabled with a countdown for
-5 seconds (`DelayedConfirmDialog`). Confirming deletes the four tables in one transaction and the whole attachments
+"Delete all data" (red row) opens a confirmation sheet whose "Delete" button stays disabled with a countdown for
+5 seconds (`confirmDelete` with a delay). Confirming deletes the four tables in one transaction and the whole attachments
 folder. The `settings` table stays. Reminders are cancelled by `ReminderSync`, which reacts to the empty tables.
 
 No Drift schema change is needed, so there is no migration.
@@ -173,7 +173,7 @@ immutable object, so it crosses the isolate boundary with its type intact.
 - `data/mappers/*_row_mapper.dart` — Drift rows ↔ domain models, shared with the regular repositories.
 - `data/repositories/drift_backup_repository.dart` — bulk read, replace, merge, delete all.
 - `features/settings/backup/` — export sheet, import flow and sheet, delete-all flow.
-- `core/widgets/delayed_confirm_dialog.dart` — confirmation dialog with a delayed "Yes".
+- `core/widgets/confirm_delete_sheet.dart` — delete confirmation sheet with an optional delay of the "Delete" button.
 
 ## Tests
 
@@ -182,7 +182,7 @@ skipping draft attachments, and rejection of non-zip files, newer versions, brok
 files and path-like ids, checking that a rejected import leaves rows and files untouched. It also covers merge
 (local records kept, only new added, sort order appended, a shift with the same key skipped, a second shift of one
 type on a day kept, identical shift type reused, identical event skipped, second merge adds nothing) and `deleteAll`.
-`test/core/widgets/delayed_confirm_dialog_test.dart` checks the 5-second countdown.
+`test/core/widgets/confirm_delete_sheet_test.dart` checks the 5-second countdown.
 
 `test/data/backup_additions_test.dart` tests the pure merge function: morning and evening shifts of one type on one day
 both survive, the same time with a different own title survives, an own title equal to the type's title counts as the

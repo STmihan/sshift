@@ -7,6 +7,7 @@ import '../../core/logger.dart';
 import '../../core/theme/theme_context.dart';
 import '../../core/utils/formatters.dart';
 import '../../core/widgets/app_sheet.dart';
+import '../../core/widgets/confirm_delete_sheet.dart';
 import '../../core/widgets/inline_text_field.dart';
 import '../../data/data_providers.dart';
 import '../../domain/models/attachment_owner.dart';
@@ -112,6 +113,12 @@ class _EventSheetState extends ConsumerState<EventSheet> {
   }
 
   Future<void> _delete() async {
+    final l = AppLocalizations.of(context);
+
+    if (!await confirmDelete(context, title: l.deleteEventTitle, body: l.deleteEntryBody)) {
+      return;
+    }
+
     await ref.read(scheduleRepositoryProvider).deleteEvent(_draft.id);
     talker.info('Event deleted: ${_draft.id}');
 
