@@ -174,6 +174,7 @@ class _EventSheetState extends ConsumerState<EventSheet> {
           onStart: (value) => _edit((e) => e.copyWith(startMinute: value)),
           onEnd: (value) => _edit((e) => e.copyWith(endMinute: value)),
           reminder: _draft.reminder,
+          trailing: [InlineTextField(controller: _location, hint: l.location)],
           onReminder: (value) {
             _edit((e) => e.copyWith(reminder: () => value));
 
@@ -191,7 +192,7 @@ class _EventSheetState extends ConsumerState<EventSheet> {
           onChanged: (pay) => _edit((e) => e.copyWith(pay: pay)),
         ),
         const SizedBox(height: 12),
-        NotesCard(notes: _notes, location: _location),
+        NotesCard(notes: _notes),
         AttachmentsSection(owner: _owner),
       ],
     );

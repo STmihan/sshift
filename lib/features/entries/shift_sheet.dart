@@ -210,6 +210,7 @@ class _ShiftSheetState extends ConsumerState<ShiftSheet> {
           onEnd: (value) => _edit((s) => s.copyWith(endMinute: value)),
           onBreak: (value) => _edit((s) => s.copyWith(breakMinutes: value)),
           reminder: _draft.reminder,
+          trailing: [InlineTextField(controller: _location, hint: l.location)],
           onReminder: (value) {
             _edit((s) => s.copyWith(reminder: () => value));
 
@@ -227,7 +228,7 @@ class _ShiftSheetState extends ConsumerState<ShiftSheet> {
           onChanged: (pay) => _edit((s) => s.copyWith(pay: pay)),
         ),
         const SizedBox(height: 12),
-        NotesCard(notes: _notes, location: _location),
+        NotesCard(notes: _notes),
         AttachmentsSection(owner: AttachmentOwner.shift(_draft.id)),
       ],
     );
