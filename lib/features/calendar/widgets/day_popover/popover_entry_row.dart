@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/theme_context.dart';
+import '../../../../core/widgets/capped_text.dart';
 
 class PopoverEntryRow extends StatelessWidget {
   const PopoverEntryRow({
@@ -17,6 +18,10 @@ class PopoverEntryRow extends StatelessWidget {
 
   static const _detailFontSize = 12.0;
   static const _detailIconSize = 13.0;
+  static const _maxLocationLines = 1;
+  static const _maxNotesLines = 4;
+  static const _leadingHeight = 26.0;
+  static const _trailingTopInset = 3.0;
 
   final Widget leading;
   final String title;
@@ -37,8 +42,12 @@ class PopoverEntryRow extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            leading,
+            SizedBox(
+              height: _leadingHeight,
+              child: Center(child: leading),
+            ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -54,11 +63,11 @@ class PopoverEntryRow extends StatelessWidget {
                   Text(subtitle, style: detailStyle),
                   if (location.isNotEmpty) ...[
                     const SizedBox(height: 2),
-                    _detailLine(Icons.place_outlined, location, detailStyle),
+                    _detailLine(Icons.place_outlined, location, detailStyle, maxLines: _maxLocationLines),
                   ],
                   if (notes.isNotEmpty) ...[
                     const SizedBox(height: 2),
-                    _detailLine(Icons.notes_rounded, _singleLine(notes), detailStyle),
+                    _detailLine(Icons.notes_rounded, notes.trim(), detailStyle, maxLines: _maxNotesLines),
                   ],
                 ],
               ),
@@ -67,9 +76,12 @@ class PopoverEntryRow extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Text(
-                  trailing,
-                  style: TextStyle(fontSize: _detailFontSize, color: foreground.withValues(alpha: 0.85)),
+                Padding(
+                  padding: const EdgeInsets.only(top: _trailingTopInset),
+                  child: Text(
+                    trailing,
+                    style: TextStyle(fontSize: _detailFontSize, color: foreground.withValues(alpha: 0.85)),
+                  ),
                 ),
                 if (earned.isNotEmpty) ...[
                   const SizedBox(height: 2),
@@ -86,19 +98,19 @@ class PopoverEntryRow extends StatelessWidget {
     );
   }
 
-  Widget _detailLine(IconData icon, String text, TextStyle style) {
+  Widget _detailLine(IconData icon, String text, TextStyle style, {required int maxLines}) {
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: _detailIconSize, color: style.color),
+        Padding(
+          padding: const EdgeInsets.only(top: 2),
+          child: Icon(icon, size: _detailIconSize, color: style.color),
+        ),
         const SizedBox(width: 3),
         Expanded(
-          child: Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, softWrap: false, style: style),
+          child: CappedText(text, maxLines: maxLines, style: style),
         ),
       ],
     );
-  }
-
-  String _singleLine(String text) {
-    return text.replaceAll(RegExp(r'\s+'), ' ').trim();
   }
 }
