@@ -1,1 +1,1 @@
-enum DayItemKind { fullShift, shiftLine, eventLine, slot, more }
+enum DayItemKind { shift, event, slot, more }

@@ -11,17 +11,26 @@ const lineHeight = 15.0;
 const itemGap = 2.0;
 const cellPadding = 5.0;
 const maxDayLines = 4;
+const gridMargin = 6.0;
+const cellMargin = 1.5;
+const cellInset = 1.5;
+const cellTextLineFactor = 1.25;
+const cellTextVerticalInset = 1.5;
+const shiftTitleFontSizes = [9.5, 8.5];
+const shiftTitleInset = 1.0;
+const maxShiftTitleLines = 3;
+const eventFontSizes = [10.0, 9.0, 8.5];
+const eventInset = 1.0;
+const eventDotSize = 5.0;
+const eventDotGap = 2.5;
+const eventTextInset = eventInset + eventDotSize + eventDotGap;
 const maxFillWeekHeight = 120.0;
 const minWeekHeight = dayNumberHeight + fullChipHeight + itemGap + cellPadding;
 
 List<DayItem> dayItemsFor(List<Shift> shifts, List<CalendarEvent> events, {required bool painting}) {
   final items = <DayItem>[if (painting && shifts.isEmpty) const DayItem.slot()];
 
-  if (events.isEmpty && shifts.length == 1) {
-    return [...items, DayItem.fullShift(shifts.single)];
-  }
-
-  final lines = [for (final s in shifts) DayItem.shiftLine(s), for (final e in events) DayItem.eventLine(e)];
+  final lines = [for (final s in shifts) DayItem.shift(s), for (final e in events) DayItem.event(e)];
 
   if (lines.length <= maxDayLines) {
     return [...items, ...lines];
@@ -30,10 +39,16 @@ List<DayItem> dayItemsFor(List<Shift> shifts, List<CalendarEvent> events, {requi
   return [...items, ...lines.take(maxDayLines - 1), DayItem.more(lines.length - (maxDayLines - 1))];
 }
 
-double weekHeightFor(Iterable<List<DayItem>> days) {
-  final content = days.map((items) => items.fold(0.0, (h, item) => h + item.height + itemGap)).fold(0.0, math.max);
+double dayHeightFor(List<DayItem> items) {
+  return items.fold(dayNumberHeight + cellPadding, (height, item) => height + item.height + itemGap);
+}
 
-  return math.max(minWeekHeight, dayNumberHeight + content + cellPadding);
+double weekHeightFor(Iterable<List<DayItem>> days) {
+  return days.map(dayHeightFor).fold(minWeekHeight, math.max);
+}
+
+double cellContentWidth(double gridWidth) {
+  return gridWidth / DateTime.daysPerWeek - 2 * (cellMargin + cellInset);
 }
 
 List<double> fillWeekHeights(List<double> needed, double available) {
