@@ -71,7 +71,7 @@ class _MonthGridState extends ConsumerState<MonthGrid> {
     final events = ref.watch(eventsInRangeProvider(range)).value ?? const [];
     final templates = ref.watch(templatesByIdProvider);
     final selectedDay = ref.watch(selectedDayProvider);
-    final compactShifts = ref.watch(settingsProvider.select((s) => s.compactCalendar));
+    final compact = ref.watch(settingsProvider.select((s) => s.compactCalendar));
     final painting = ref.watch(paintModeProvider) != null;
     final now = today();
 
@@ -109,7 +109,7 @@ class _MonthGridState extends ConsumerState<MonthGrid> {
             expandDayItems(
               dayItems,
               weekHeight: heights[w],
-              compactShifts: compactShifts,
+              compact: compact,
               metrics: metrics,
               titleOf: (shift) => ShiftAppearance.of(shift, templates).title,
             ),

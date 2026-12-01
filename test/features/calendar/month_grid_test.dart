@@ -66,19 +66,30 @@ void main() {
   group('EventLine', () {
     const title = 'Team lunch with everyone today';
 
-    for (final compact in [false, true]) {
-      testWidgets('long title spans several lines, compact: $compact', (tester) async {
-        final harness = MonthGridHarness(events: [testEvent(day, title)], compact: compact);
+    testWidgets('long title spans several lines', (tester) async {
+      final harness = MonthGridHarness(events: [testEvent(day, title)]);
 
-        await harness.pump(tester, width: 700);
-        await tester.pumpAndSettle();
+      await harness.pump(tester, width: 700);
+      await tester.pumpAndSettle();
 
-        final text = tester.widget<Text>(find.text(title));
+      final text = tester.widget<Text>(find.text(title));
 
-        expect(text.maxLines, greaterThan(1));
-        expect(tester.getSize(find.text(title)).height, greaterThan(text.style!.fontSize! * 2));
-      });
-    }
+      expect(text.maxLines, greaterThan(1));
+      expect(tester.getSize(find.text(title)).height, greaterThan(text.style!.fontSize! * 2));
+    });
+
+    testWidgets('long title takes one line in compact mode', (tester) async {
+      final harness = MonthGridHarness(events: [testEvent(day, title)], compact: true);
+
+      await harness.pump(tester, width: 700);
+      await tester.pumpAndSettle();
+
+      final text = tester.widget<Text>(find.text(title));
+
+      expect(text.maxLines, 1);
+      expect(text.overflow, TextOverflow.ellipsis);
+      expect(tester.getSize(find.text(title)).height, lessThan(text.style!.fontSize! * 2));
+    });
   });
 
   group('MonthGrid', () {

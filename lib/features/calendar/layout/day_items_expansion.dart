@@ -7,7 +7,7 @@ import 'month_layout.dart';
 List<DayItem> expandDayItems(
   List<DayItem> items, {
   required double weekHeight,
-  required bool compactShifts,
+  required bool compact,
   required CellTextMetrics metrics,
   required String? Function(Shift shift) titleOf,
 }) {
@@ -36,7 +36,7 @@ List<DayItem> expandDayItems(
     }
   }
 
-  for (final index in compactShifts ? const <int>[] : shifts) {
+  for (final index in compact ? const <int>[] : shifts) {
     final item = result[index];
     final shift = item.shift!;
     final fit = metrics.fitShiftTitle(titleOf(shift) ?? '', maxHeight: item.titleHeight + free);
@@ -46,7 +46,7 @@ List<DayItem> expandDayItems(
     }
   }
 
-  var growing = indexesOf(DayItemKind.event);
+  var growing = compact ? const <int>[] : indexesOf(DayItemKind.event);
 
   for (var lines = 1; growing.isNotEmpty; lines++) {
     final grown = <int>[];
