@@ -46,7 +46,6 @@ class _EventSheetState extends ConsumerState<EventSheet> {
 
   late CalendarEvent _draft = widget.event;
   late final _title = TextEditingController(text: widget.event.title);
-  late final _notes = TextEditingController(text: widget.event.notes);
   late final _location = TextEditingController(text: widget.event.location);
   List<Pay> _suggestions = const [];
   Timer? _debounce;
@@ -70,7 +69,6 @@ class _EventSheetState extends ConsumerState<EventSheet> {
 
     _debounce?.cancel();
     _title.dispose();
-    _notes.dispose();
     _location.dispose();
     super.dispose();
   }
@@ -98,7 +96,6 @@ class _EventSheetState extends ConsumerState<EventSheet> {
     final title = _title.text.trim();
     final event = _draft.copyWith(
       title: title.isEmpty ? AppLocalizations.of(context).untitled : title,
-      notes: _notes.text.trim(),
       location: _location.text.trim(),
       updatedAt: DateTime.now(),
     );
@@ -192,7 +189,12 @@ class _EventSheetState extends ConsumerState<EventSheet> {
           onChanged: (pay) => _edit((e) => e.copyWith(pay: pay)),
         ),
         const SizedBox(height: 12),
-        NotesCard(notes: _notes),
+        NotesCard(
+          content: (notes: _draft.notes, format: _draft.notesFormat),
+          onChanged: (content) {
+            _edit((e) => e.copyWith(notes: content.notes, notesFormat: () => content.format));
+          },
+        ),
         AttachmentsSection(owner: _owner),
       ],
     );
