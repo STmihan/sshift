@@ -24,6 +24,13 @@ void main() {
     expect((colored.title, colored.icon, colored.color), ('Day', 'DAY', 2));
   });
 
+  test('own icon replaces the icon of the type and the initials of an own title', () {
+    final shift = shiftOn(day).copyWith(icon: () => 'X');
+
+    expect(ShiftAppearance.of(shift, templates).icon, 'X');
+    expect(ShiftAppearance.of(shift.copyWith(title: () => 'Extra work'), templates).icon, 'X');
+  });
+
   test('own title and color can be cleared', () {
     final shift = shiftOn(day).copyWith(title: () => 'Extra', color: () => 2);
     final cleared = shift.copyWith(title: () => null, color: () => null);

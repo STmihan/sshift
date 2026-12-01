@@ -49,7 +49,7 @@ deflated.
   ],
   "shifts": [
     {
-      "id": "…", "templateId": "…", "title": null, "color": null, "day": "2026-10-29",
+      "id": "…", "templateId": "…", "title": null, "color": null, "icon": null, "day": "2026-10-29",
       "allDay": false, "startMinute": 540, "endMinute": 1020, "breakMinutes": 60,
       "notes": "", "location": "", "pay": { "type": "none", "amount": 0 },
       "reminderOffset": -60, "updatedAt": "…"
@@ -73,7 +73,7 @@ Rules:
 
 - Enums (`pay.type`, `ownerType`) are written by name, never by index.
 - `day` is an ISO date (`yyyy-MM-dd`), timestamps are UTC ISO-8601.
-- `title` and `color` of a shift are optional: `null` or a missing key means "as in the shift type". Files written
+- `title`, `color` and `icon` of a shift are optional: `null` or a missing key means "as in the shift type". Files written
   before these fields existed are imported as is; older app versions ignore the fields, so `formatVersion` stays 1.
 - `attachments` is omitted when the user exports without attachments.
 - The stored `path` of an attachment is not exported. On import the path is rebuilt with `attachmentRelativePath`
@@ -128,7 +128,7 @@ Local records always win: nothing local is changed or deleted. `backupAdditions`
   New types keep their relative order and are appended after the local ones (`sortOrder` = local max + 1, …).
 - **Shift** — skipped when its id exists locally, or when a shift (local, or already taken from this backup) has the
   same key: shift type (after the re-pointing above), day, all-day flag, start and end minute (ignored for all-day
-  shifts) and own title (`null` means "as in the type", so it equals a title identical to the type's). Color, notes,
+  shifts) and own title (`null` means "as in the type", so it equals a title identical to the type's). Color, icon, notes,
   pay, location, break and reminder are not part of the key. Two shifts of one type on a day (for example morning
   and evening, added via the day popover) are legitimate, so they both survive; losing a shift is worse than a
   visible duplicate, which the user can delete. The same key removes duplicates inside the backup itself.

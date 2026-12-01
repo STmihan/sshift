@@ -82,6 +82,7 @@ void main() {
   final customized = <String, Shift Function(Shift)>{
     'title': (s) => s.copyWith(title: () => 'Extra'),
     'color': (s) => s.copyWith(color: () => 2),
+    'icon': (s) => s.copyWith(icon: () => 'EX'),
     'notes': (s) => s.copyWith(notes: 'Notes'),
   };
 

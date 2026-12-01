@@ -22,6 +22,7 @@ Shift shiftFromRow(ShiftRow row) {
     reminder: reminderFromColumn(row.reminderOffset),
     title: row.title,
     color: row.color,
+    icon: row.icon,
   );
 }
 
@@ -42,5 +43,6 @@ ShiftsCompanion shiftToCompanion(Shift s) {
     reminderOffset: Value(s.reminder?.offsetMinutes),
     title: Value(s.title),
     color: Value(s.color),
+    icon: Value(s.icon),
   );
 }

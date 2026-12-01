@@ -977,6 +977,15 @@ class $ShiftsTable extends Shifts with TableInfo<$ShiftsTable, ShiftRow> {
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _iconMeta = const VerificationMeta('icon');
+  @override
+  late final GeneratedColumn<String> icon = GeneratedColumn<String>(
+    'icon',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -994,6 +1003,7 @@ class $ShiftsTable extends Shifts with TableInfo<$ShiftsTable, ShiftRow> {
     reminderOffset,
     title,
     color,
+    icon,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1127,6 +1137,12 @@ class $ShiftsTable extends Shifts with TableInfo<$ShiftsTable, ShiftRow> {
         color.isAcceptableOrUnknown(data['color']!, _colorMeta),
       );
     }
+    if (data.containsKey('icon')) {
+      context.handle(
+        _iconMeta,
+        icon.isAcceptableOrUnknown(data['icon']!, _iconMeta),
+      );
+    }
     return context;
   }
 
@@ -1196,6 +1212,10 @@ class $ShiftsTable extends Shifts with TableInfo<$ShiftsTable, ShiftRow> {
         DriftSqlType.int,
         data['${effectivePrefix}color'],
       ),
+      icon: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}icon'],
+      ),
     );
   }
 
@@ -1221,6 +1241,7 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
   final int? reminderOffset;
   final String? title;
   final int? color;
+  final String? icon;
   const ShiftRow({
     required this.id,
     required this.templateId,
@@ -1237,6 +1258,7 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
     this.reminderOffset,
     this.title,
     this.color,
+    this.icon,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1261,6 +1283,9 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
     }
     if (!nullToAbsent || color != null) {
       map['color'] = Variable<int>(color);
+    }
+    if (!nullToAbsent || icon != null) {
+      map['icon'] = Variable<String>(icon);
     }
     return map;
   }
@@ -1288,6 +1313,7 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
       color: color == null && nullToAbsent
           ? const Value.absent()
           : Value(color),
+      icon: icon == null && nullToAbsent ? const Value.absent() : Value(icon),
     );
   }
 
@@ -1312,6 +1338,7 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
       reminderOffset: serializer.fromJson<int?>(json['reminderOffset']),
       title: serializer.fromJson<String?>(json['title']),
       color: serializer.fromJson<int?>(json['color']),
+      icon: serializer.fromJson<String?>(json['icon']),
     );
   }
   @override
@@ -1333,6 +1360,7 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
       'reminderOffset': serializer.toJson<int?>(reminderOffset),
       'title': serializer.toJson<String?>(title),
       'color': serializer.toJson<int?>(color),
+      'icon': serializer.toJson<String?>(icon),
     };
   }
 
@@ -1352,6 +1380,7 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
     Value<int?> reminderOffset = const Value.absent(),
     Value<String?> title = const Value.absent(),
     Value<int?> color = const Value.absent(),
+    Value<String?> icon = const Value.absent(),
   }) => ShiftRow(
     id: id ?? this.id,
     templateId: templateId ?? this.templateId,
@@ -1370,6 +1399,7 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
         : this.reminderOffset,
     title: title.present ? title.value : this.title,
     color: color.present ? color.value : this.color,
+    icon: icon.present ? icon.value : this.icon,
   );
   ShiftRow copyWithCompanion(ShiftsCompanion data) {
     return ShiftRow(
@@ -1396,6 +1426,7 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
           : this.reminderOffset,
       title: data.title.present ? data.title.value : this.title,
       color: data.color.present ? data.color.value : this.color,
+      icon: data.icon.present ? data.icon.value : this.icon,
     );
   }
 
@@ -1416,7 +1447,8 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
           ..write('updatedAt: $updatedAt, ')
           ..write('reminderOffset: $reminderOffset, ')
           ..write('title: $title, ')
-          ..write('color: $color')
+          ..write('color: $color, ')
+          ..write('icon: $icon')
           ..write(')'))
         .toString();
   }
@@ -1438,6 +1470,7 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
     reminderOffset,
     title,
     color,
+    icon,
   );
   @override
   bool operator ==(Object other) =>
@@ -1457,7 +1490,8 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
           other.updatedAt == this.updatedAt &&
           other.reminderOffset == this.reminderOffset &&
           other.title == this.title &&
-          other.color == this.color);
+          other.color == this.color &&
+          other.icon == this.icon);
 }
 
 class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
@@ -1476,6 +1510,7 @@ class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
   final Value<int?> reminderOffset;
   final Value<String?> title;
   final Value<int?> color;
+  final Value<String?> icon;
   final Value<int> rowid;
   const ShiftsCompanion({
     this.id = const Value.absent(),
@@ -1493,6 +1528,7 @@ class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
     this.reminderOffset = const Value.absent(),
     this.title = const Value.absent(),
     this.color = const Value.absent(),
+    this.icon = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ShiftsCompanion.insert({
@@ -1511,6 +1547,7 @@ class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
     this.reminderOffset = const Value.absent(),
     this.title = const Value.absent(),
     this.color = const Value.absent(),
+    this.icon = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        templateId = Value(templateId),
@@ -1540,6 +1577,7 @@ class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
     Expression<int>? reminderOffset,
     Expression<String>? title,
     Expression<int>? color,
+    Expression<String>? icon,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1558,6 +1596,7 @@ class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
       if (reminderOffset != null) 'reminder_offset': reminderOffset,
       if (title != null) 'title': title,
       if (color != null) 'color': color,
+      if (icon != null) 'icon': icon,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1578,6 +1617,7 @@ class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
     Value<int?>? reminderOffset,
     Value<String?>? title,
     Value<int?>? color,
+    Value<String?>? icon,
     Value<int>? rowid,
   }) {
     return ShiftsCompanion(
@@ -1596,6 +1636,7 @@ class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
       reminderOffset: reminderOffset ?? this.reminderOffset,
       title: title ?? this.title,
       color: color ?? this.color,
+      icon: icon ?? this.icon,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1648,6 +1689,9 @@ class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
     if (color.present) {
       map['color'] = Variable<int>(color.value);
     }
+    if (icon.present) {
+      map['icon'] = Variable<String>(icon.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1672,6 +1716,7 @@ class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
           ..write('reminderOffset: $reminderOffset, ')
           ..write('title: $title, ')
           ..write('color: $color, ')
+          ..write('icon: $icon, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -3548,6 +3593,7 @@ typedef $$ShiftsTableCreateCompanionBuilder =
       Value<int?> reminderOffset,
       Value<String?> title,
       Value<int?> color,
+      Value<String?> icon,
       Value<int> rowid,
     });
 typedef $$ShiftsTableUpdateCompanionBuilder =
@@ -3567,6 +3613,7 @@ typedef $$ShiftsTableUpdateCompanionBuilder =
       Value<int?> reminderOffset,
       Value<String?> title,
       Value<int?> color,
+      Value<String?> icon,
       Value<int> rowid,
     });
 
@@ -3651,6 +3698,11 @@ class $$ShiftsTableFilterComposer
 
   ColumnFilters<int> get color => $composableBuilder(
     column: $table.color,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get icon => $composableBuilder(
+    column: $table.icon,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -3738,6 +3790,11 @@ class $$ShiftsTableOrderingComposer
     column: $table.color,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get icon => $composableBuilder(
+    column: $table.icon,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$ShiftsTableAnnotationComposer
@@ -3801,6 +3858,9 @@ class $$ShiftsTableAnnotationComposer
 
   GeneratedColumn<int> get color =>
       $composableBuilder(column: $table.color, builder: (column) => column);
+
+  GeneratedColumn<String> get icon =>
+      $composableBuilder(column: $table.icon, builder: (column) => column);
 }
 
 class $$ShiftsTableTableManager
@@ -3846,6 +3906,7 @@ class $$ShiftsTableTableManager
                 Value<int?> reminderOffset = const Value.absent(),
                 Value<String?> title = const Value.absent(),
                 Value<int?> color = const Value.absent(),
+                Value<String?> icon = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ShiftsCompanion(
                 id: id,
@@ -3863,6 +3924,7 @@ class $$ShiftsTableTableManager
                 reminderOffset: reminderOffset,
                 title: title,
                 color: color,
+                icon: icon,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -3882,6 +3944,7 @@ class $$ShiftsTableTableManager
                 Value<int?> reminderOffset = const Value.absent(),
                 Value<String?> title = const Value.absent(),
                 Value<int?> color = const Value.absent(),
+                Value<String?> icon = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ShiftsCompanion.insert(
                 id: id,
@@ -3899,6 +3962,7 @@ class $$ShiftsTableTableManager
                 reminderOffset: reminderOffset,
                 title: title,
                 color: color,
+                icon: icon,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

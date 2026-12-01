@@ -10,6 +10,7 @@ import 'generated/schema_v3.dart' as v3;
 import 'generated/schema_v4.dart' as v4;
 import 'generated/schema_v5.dart' as v5;
 import 'generated/schema_v6.dart' as v6;
+import 'generated/schema_v7.dart' as v7;
 
 const _updatedAt = 1792000000;
 
@@ -312,6 +313,44 @@ void main() {
         expect(shift.reminderOffset, -60);
         expect(shift.title, isNull);
         expect(shift.color, isNull);
+      },
+    );
+  });
+
+  test('users on schema v6 keep own titles and colors and get no own icon', () async {
+    await verifier.testWithDataIntegrity(
+      oldVersion: 6,
+      newVersion: 7,
+      createOld: v6.DatabaseAtV6.new,
+      createNew: v7.DatabaseAtV7.new,
+      openTestedDatabase: AppDatabase.new,
+      createItems: (batch, oldDb) {
+        batch.insert(
+          oldDb.shifts,
+          const v6.ShiftsData(
+            id: 's1',
+            templateId: 't1',
+            day: 20261022,
+            allDay: 0,
+            startMinute: 600,
+            endMinute: 1260,
+            breakMinutes: 30,
+            notes: 'Notes',
+            location: 'Office',
+            payType: 1,
+            payAmount: 350000,
+            updatedAt: _updatedAt,
+            title: 'Extra',
+            color: 1,
+          ),
+        );
+      },
+      validateItems: (newDb) async {
+        final shift = (await newDb.select(newDb.shifts).get()).single;
+
+        expect((shift.title, shift.color), ('Extra', 1));
+        expect(shift.notes, 'Notes');
+        expect(shift.icon, isNull);
       },
     );
   });

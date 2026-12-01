@@ -183,9 +183,11 @@ void main() {
     expect(await Directory('${root.path}_old').exists(), isFalse);
   });
 
-  test('own title and color of a shift survive export and both import modes', () async {
+  test('own title, color and icon of a shift survive export and both import modes', () async {
     await templates.upsert(_template('t1'));
-    await schedule.upsertShift(_shift('s1', 't1').copyWith(title: () => 'Extra', color: () => 0xFF3F6FD8));
+    await schedule.upsertShift(
+      _shift('s1', 't1').copyWith(title: () => 'Extra', color: () => 0xFF3F6FD8, icon: () => 'EX'),
+    );
     final original = await dump();
     final path = await backup.export(includeAttachments: false, appVersion: _appVersion);
 
@@ -238,7 +240,7 @@ void main() {
     await backup.restore(path, BackupImportMode.replace);
     final shift = (await db.select(db.shifts).get()).single;
 
-    expect((shift.title, shift.color), (null, null));
+    expect((shift.title, shift.color, shift.icon), (null, null, null));
   });
 
   test('imported shift titles are trimmed and blank ones are dropped', () async {
@@ -294,7 +296,9 @@ void main() {
 
   test('merge keeps the own title and color of a shift whose type is replaced by an identical local one', () async {
     await templates.upsert(_template('t1'));
-    await schedule.upsertShift(_shift('s1', 't1').copyWith(title: () => 'Extra', color: () => 0xFF3F6FD8));
+    await schedule.upsertShift(
+      _shift('s1', 't1').copyWith(title: () => 'Extra', color: () => 0xFF3F6FD8, icon: () => 'EX'),
+    );
     final path = await backup.export(includeAttachments: false, appVersion: _appVersion);
 
     await templates.delete('t1');
@@ -305,7 +309,7 @@ void main() {
     expect(written.templates, 0);
     expect(written.shifts, 1);
     expect(shift.templateId, 'local-day');
-    expect((shift.title, shift.color), ('Extra', 0xFF3F6FD8));
+    expect((shift.title, shift.color, shift.icon), ('Extra', 0xFF3F6FD8, 'EX'));
   });
 
   test('inspect reports what the backup contains', () async {

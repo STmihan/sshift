@@ -21,6 +21,7 @@ class Shift with TimeSpan {
     this.reminder,
     this.title,
     this.color,
+    this.icon,
   });
 
   final String id;
@@ -40,6 +41,7 @@ class Shift with TimeSpan {
   final Reminder? reminder;
   final String? title;
   final int? color;
+  final String? icon;
   final DateTime updatedAt;
 
   int get earned => pay.totalFor(workedMinutes);
@@ -56,6 +58,7 @@ class Shift with TimeSpan {
     Reminder? Function()? reminder,
     String? Function()? title,
     int? Function()? color,
+    String? Function()? icon,
     DateTime? updatedAt,
   }) {
     return Shift(
@@ -72,6 +75,7 @@ class Shift with TimeSpan {
       reminder: reminder != null ? reminder() : this.reminder,
       title: title != null ? title() : this.title,
       color: color != null ? color() : this.color,
+      icon: icon != null ? icon() : this.icon,
       updatedAt: updatedAt ?? this.updatedAt,
     );
   }

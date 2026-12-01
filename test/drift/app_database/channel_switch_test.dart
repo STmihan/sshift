@@ -46,12 +46,12 @@ void main() {
     expect(shift.notes, 'Notes');
 
     await schedule.upsertShift(shift.copyWith(notes: 'Edited'));
-    await schedule.upsertShift(shift.copyWith(title: () => 'Extra', color: () => 1));
+    await schedule.upsertShift(shift.copyWith(title: () => 'Extra', color: () => 1, icon: () => 'EX'));
     await db.close();
 
-    final row = schema.rawDatabase.select('SELECT title, color, future FROM shifts').single;
+    final row = schema.rawDatabase.select('SELECT title, icon, future FROM shifts').single;
 
-    expect(row.values, ['Extra', 1, 'kept']);
+    expect(row.values, ['Extra', 'EX', 'kept']);
     expect(schema.rawDatabase.select('SELECT id FROM future_table'), hasLength(1));
     expect(userVersion(schema), current);
   });
@@ -62,14 +62,14 @@ void main() {
 
       schema.rawDatabase
         ..execute(_insertShift)
-        ..execute("UPDATE shifts SET title = 'Extra', color = 1")
+        ..execute("UPDATE shifts SET title = 'Extra', color = 1, icon = 'EX'")
         ..execute('PRAGMA user_version = $lowered');
 
       final db = AppDatabase(schema.newConnection());
       final shift = (await db.select(db.shifts).get()).single;
 
       expect((shift.notes, shift.payAmount), ('Notes', 350000));
-      expect((shift.title, shift.color), ('Extra', 1));
+      expect((shift.title, shift.color, shift.icon), ('Extra', 1, 'EX'));
       await db.close();
       expect(userVersion(schema), current);
     });

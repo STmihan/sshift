@@ -1,11 +1,12 @@
 # Calendar grid
 
-## Shift title and color
+## Shift title, icon and color
 
-A shift looks like its type unless it has its own `title` or `color` (nullable columns of `shifts`, schema v6).
-`ShiftAppearance.of` resolves both for the grid, the day popover, the shift sheet and reminders. A shift with its own
-title uses the initials of that title as the icon. An empty value or a value equal to the type is saved as `null`, so
-the shift follows the type again. Reports stay grouped by type and use the title and color of the type.
+A shift looks like its type unless it has its own `title`, `icon` or `color` (nullable columns of `shifts`; `title` and
+`color` since schema v6, `icon` since v7).
+`ShiftAppearance.of` resolves both for the grid, the day popover, the shift sheet and reminders. Without its
+own icon a shift uses the initials of its own title, or the icon of the type. An empty value or a value equal to what the
+shift would show anyway is saved as `null`, so the shift follows the type (or its own title) again. Reports stay grouped by type and use the title and color of the type.
 
 ## How a day is filled
 
@@ -38,5 +39,5 @@ size is measured only when the previous one breaks a word.
 ## Paint mode
 
 Tapping a day that already has the selected type removes it at once. A confirmation is shown first when something
-would be lost: the shift has its own title or color, notes or files, or the day has several shifts of that type.
+would be lost: the shift has its own title, icon or color, notes or files, or the day has several shifts of that type.
 Changed time, pay or location do not count, because they are copied into a shift when it is created.

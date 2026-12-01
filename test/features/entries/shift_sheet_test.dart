@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:sshift/core/theme/app_theme.dart';
 import 'package:sshift/core/theme/shift_colors.dart';
-import 'package:sshift/core/widgets/color_swatches.dart';
+import 'package:sshift/core/widgets/color_picker.dart';
 import 'package:sshift/data/data_providers.dart';
 import 'package:sshift/data/database/app_database.dart';
 import 'package:sshift/data/settings/settings_store.dart';
@@ -63,9 +63,7 @@ void main() {
   testWidgets('saves an own title and color', (tester) async {
     await openSheet(tester, shiftOn(day));
     await tester.enterText(find.byType(TextField).first, ' Extra ');
-    await tester.tap(find.text('Color'));
-    await tester.pumpAndSettle();
-    final swatches = find.descendant(of: find.byType(ColorSwatches), matching: find.byType(GestureDetector));
+    final swatches = find.descendant(of: find.byType(ColorPicker), matching: find.byType(GestureDetector));
 
     await tester.tap(swatches.at(2));
     final row = await save(tester);
@@ -76,14 +74,58 @@ void main() {
   testWidgets('empty title and the color of the type make the shift follow its type', (tester) async {
     await openSheet(tester, shiftOn(day).copyWith(title: () => 'Extra', color: () => shiftColors[2]));
     await tester.enterText(find.byType(TextField).first, '');
-    await tester.tap(find.text('Color'));
-    await tester.pumpAndSettle();
-    final swatches = find.descendant(of: find.byType(ColorSwatches), matching: find.byType(GestureDetector));
+    final swatches = find.descendant(of: find.byType(ColorPicker), matching: find.byType(GestureDetector));
 
     await tester.tap(swatches.first);
     final row = await save(tester);
 
     expect((row.title, row.color), (null, null));
+  });
+
+  Finder iconField() {
+    return find.byType(TextField).at(1);
+  }
+
+  String iconText(WidgetTester tester) {
+    return tester.widget<TextField>(iconField()).controller!.text;
+  }
+
+  testWidgets('icon follows the title until it is edited', (tester) async {
+    await openSheet(tester, shiftOn(day));
+
+    expect(iconText(tester), 'D');
+
+    await tester.enterText(find.byType(TextField).first, 'Extra work');
+    expect(iconText(tester), 'EW');
+
+    await tester.enterText(iconField(), 'x1');
+    await tester.enterText(find.byType(TextField).first, 'Other work');
+    expect(iconText(tester), 'x1');
+
+    final row = await save(tester);
+
+    expect((row.title, row.icon), ('Other work', 'X1'));
+  });
+
+  testWidgets('automatic icon is not stored', (tester) async {
+    await openSheet(tester, shiftOn(day));
+    await tester.enterText(find.byType(TextField).first, 'Extra work');
+    await tester.enterText(iconField(), 'ew');
+    final row = await save(tester);
+
+    expect((row.title, row.icon), ('Extra work', null));
+  });
+
+  testWidgets('own icon is kept on a plain save and removed when cleared', (tester) async {
+    final shift = shiftOn(day).copyWith(icon: () => 'X1');
+
+    await openSheet(tester, shift);
+    expect(iconText(tester), 'X1');
+    expect((await save(tester)).icon, 'X1');
+
+    await openSheet(tester, shift);
+    await tester.enterText(iconField(), '');
+    expect((await save(tester)).icon, isNull);
   });
 
   testWidgets('saving without changes keeps following the type', (tester) async {

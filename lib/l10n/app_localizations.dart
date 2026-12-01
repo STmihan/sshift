@@ -413,7 +413,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteShiftsBody.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{Its own title, color, notes and files will be deleted too.} other{All shifts of this type on this day will be deleted with their notes and files.}}'**
+  /// **'{count, plural, =1{Its own title, icon, color, notes and files will be deleted too.} other{All shifts of this type on this day will be deleted with their notes and files.}}'**
   String deleteShiftsBody(int count);
 
   /// No description provided for @deleteEventTitle.

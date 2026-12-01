@@ -7,8 +7,11 @@ import '../../core/logger.dart';
 import '../../core/theme/theme_context.dart';
 import '../../core/utils/formatters.dart';
 import '../../core/widgets/app_sheet.dart';
+import '../../core/widgets/color_picker.dart';
 import '../../core/widgets/confirm_delete_sheet.dart';
+import '../../core/widgets/group_card.dart';
 import '../../core/widgets/inline_text_field.dart';
+import '../../core/widgets/section_label.dart';
 import '../../core/widgets/shift_avatar.dart';
 import '../../data/data_providers.dart';
 import '../../domain/models/attachment_owner.dart';
@@ -21,7 +24,6 @@ import '../schedule/shift_appearance.dart';
 import '../settings/settings_controller.dart';
 import '../templates/templates_providers.dart';
 import 'widgets/attachments/attachments_section.dart';
-import 'widgets/color_field.dart';
 import 'widgets/entry_sheet_header.dart';
 import 'widgets/entry_sheet_layout.dart';
 import 'widgets/notes_card.dart';
@@ -47,6 +49,8 @@ class ShiftSheet extends ConsumerStatefulWidget {
 class _ShiftSheetState extends ConsumerState<ShiftSheet> {
   late Shift _draft = widget.shift;
   late final _title = TextEditingController(text: widget.shift.title ?? _template?.title);
+  late final _icon = TextEditingController(text: _appearanceOf(widget.shift).icon);
+  late bool _iconEdited = widget.shift.icon != null;
   late final _notes = TextEditingController(text: widget.shift.notes);
   late final _location = TextEditingController(text: widget.shift.location);
   List<Pay> _suggestions = const [];
@@ -62,6 +66,7 @@ class _ShiftSheetState extends ConsumerState<ShiftSheet> {
   @override
   void dispose() {
     _title.dispose();
+    _icon.dispose();
     _notes.dispose();
     _location.dispose();
     super.dispose();
@@ -80,14 +85,40 @@ class _ShiftSheetState extends ConsumerState<ShiftSheet> {
   }
 
   Shift _withOwnAppearance(Shift shift) {
+    final icon = _icon.text.trim().toUpperCase();
+    final automatic = _withOwnTitle(shift);
+    final ownIcon = _iconEdited && icon.isNotEmpty && icon != _appearanceOf(automatic).icon.toUpperCase();
+
+    return automatic.copyWith(
+      color: () => shift.color == _template?.color ? null : shift.color,
+      icon: () => ownIcon ? icon : null,
+    );
+  }
+
+  Shift _withOwnTitle(Shift shift) {
     final title = _title.text.trim();
-    final template = _template;
-    final templateTitle = template?.title.trim();
+    final templateTitle = _template?.title.trim();
 
     return shift.copyWith(
       title: () => title.isEmpty || title == templateTitle ? null : title,
-      color: () => shift.color == template?.color ? null : shift.color,
+      icon: () => null,
     );
+  }
+
+  ShiftAppearance _appearanceOf(Shift shift) {
+    return ShiftAppearance.of(shift, ref.read(templatesByIdProvider));
+  }
+
+  void _onTitleChanged(String _) {
+    setState(() {
+      if (!_iconEdited) {
+        _icon.text = _appearanceOf(_withOwnTitle(_draft)).icon;
+      }
+    });
+  }
+
+  void _onIconChanged(String value) {
+    setState(() => _iconEdited = value.trim().isNotEmpty);
   }
 
   Future<void> _save() async {
@@ -140,18 +171,29 @@ class _ShiftSheetState extends ConsumerState<ShiftSheet> {
       onDelete: _delete,
       onSave: _save,
       children: [
-        TimeFields(
-          leading: [
+        GroupCard(
+          children: [
             InlineTextField(
               controller: _title,
               hint: templates[_draft.templateId]?.title ?? l.title,
-              onChanged: (_) => setState(() {}),
+              onChanged: _onTitleChanged,
             ),
-            ColorField(
-              selected: appearance.color,
-              onChanged: (color) => _edit((s) => s.copyWith(color: () => color)),
+            InlineTextField(
+              controller: _icon,
+              hint: appearance.icon.isEmpty ? l.icon : appearance.icon,
+              maxLength: ShiftTemplate.maxIconLength,
+              textCapitalization: TextCapitalization.characters,
+              onChanged: _onIconChanged,
             ),
           ],
+        ),
+        SectionLabel(l.color),
+        ColorPicker(
+          selected: appearance.color,
+          onChanged: (color) => _edit((s) => s.copyWith(color: () => color)),
+        ),
+        const SizedBox(height: 12),
+        TimeFields(
           allDay: _draft.allDay,
           startMinute: _draft.startMinute,
           endMinute: _draft.endMinute,

@@ -15,7 +15,7 @@ class ShiftAppearance {
 
     return ShiftAppearance(
       title: title ?? template?.title,
-      icon: title == null ? template?.icon ?? '' : initialsOf(title),
+      icon: shift.icon ?? (title == null ? template?.icon ?? '' : initialsOf(title)),
       color: shift.color ?? template?.color ?? fallbackShiftColor,
     );
   }

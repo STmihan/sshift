@@ -78,7 +78,7 @@ class ScheduleActions {
 
     final shift = shifts.single;
 
-    if (shift.title != null || shift.color != null || shift.notes.isNotEmpty) {
+    if (shift.title != null || shift.color != null || shift.icon != null || shift.notes.isNotEmpty) {
       return true;
     }
 
