@@ -51,7 +51,6 @@ class _ShiftSheetState extends ConsumerState<ShiftSheet> {
   late final _title = TextEditingController(text: widget.shift.title ?? _template?.title);
   late final _icon = TextEditingController(text: _appearanceOf(widget.shift).icon);
   late bool _iconEdited = widget.shift.icon != null;
-  late final _notes = TextEditingController(text: widget.shift.notes);
   late final _location = TextEditingController(text: widget.shift.location);
   List<Pay> _suggestions = const [];
 
@@ -67,7 +66,6 @@ class _ShiftSheetState extends ConsumerState<ShiftSheet> {
   void dispose() {
     _title.dispose();
     _icon.dispose();
-    _notes.dispose();
     _location.dispose();
     super.dispose();
   }
@@ -123,7 +121,6 @@ class _ShiftSheetState extends ConsumerState<ShiftSheet> {
 
   Future<void> _save() async {
     final shift = _withOwnAppearance(_draft).copyWith(
-      notes: _notes.text.trim(),
       location: _location.text.trim(),
       updatedAt: DateTime.now(),
     );
@@ -210,6 +207,7 @@ class _ShiftSheetState extends ConsumerState<ShiftSheet> {
           onEnd: (value) => _edit((s) => s.copyWith(endMinute: value)),
           onBreak: (value) => _edit((s) => s.copyWith(breakMinutes: value)),
           reminder: _draft.reminder,
+          trailing: [InlineTextField(controller: _location, hint: l.location)],
           onReminder: (value) {
             _edit((s) => s.copyWith(reminder: () => value));
 
@@ -227,7 +225,12 @@ class _ShiftSheetState extends ConsumerState<ShiftSheet> {
           onChanged: (pay) => _edit((s) => s.copyWith(pay: pay)),
         ),
         const SizedBox(height: 12),
-        NotesCard(notes: _notes, location: _location),
+        NotesCard(
+          content: (notes: _draft.notes, format: _draft.notesFormat),
+          onChanged: (content) {
+            _edit((s) => s.copyWith(notes: content.notes, notesFormat: () => content.format));
+          },
+        ),
         AttachmentsSection(owner: AttachmentOwner.shift(_draft.id)),
       ],
     );

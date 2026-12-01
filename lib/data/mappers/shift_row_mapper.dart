@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 
 import '../../core/utils/dates.dart';
+import '../../core/utils/notes_format.dart';
 import '../../domain/models/shift.dart';
 import '../database/app_database.dart';
 import 'pay_mapper.dart';
@@ -23,6 +24,7 @@ Shift shiftFromRow(ShiftRow row) {
     title: row.title,
     color: row.color,
     icon: row.icon,
+    notesFormat: validNotesFormat(row.notesFormat, notes: row.notes),
   );
 }
 
@@ -44,5 +46,6 @@ ShiftsCompanion shiftToCompanion(Shift s) {
     title: Value(s.title),
     color: Value(s.color),
     icon: Value(s.icon),
+    notesFormat: Value(s.notesFormat),
   );
 }

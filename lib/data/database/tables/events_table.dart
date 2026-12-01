@@ -15,6 +15,7 @@ class Events extends Table {
   IntColumn get payAmount => integer()();
   DateTimeColumn get updatedAt => dateTime()();
   IntColumn get reminderOffset => integer().nullable()();
+  TextColumn get notesFormat => text().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};

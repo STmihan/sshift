@@ -18,6 +18,7 @@ class CalendarEvent with TimeSpan {
     this.location = '',
     this.pay = Pay.none,
     this.reminder,
+    this.notesFormat,
   });
 
   final String id;
@@ -33,6 +34,7 @@ class CalendarEvent with TimeSpan {
   final String location;
   final Pay pay;
   final Reminder? reminder;
+  final String? notesFormat;
   final DateTime updatedAt;
 
   int get earned => pay.totalFor(workedMinutes);
@@ -46,6 +48,7 @@ class CalendarEvent with TimeSpan {
     String? location,
     Pay? pay,
     Reminder? Function()? reminder,
+    String? Function()? notesFormat,
     DateTime? updatedAt,
   }) {
     return CalendarEvent(
@@ -59,6 +62,7 @@ class CalendarEvent with TimeSpan {
       location: location ?? this.location,
       pay: pay ?? this.pay,
       reminder: reminder != null ? reminder() : this.reminder,
+      notesFormat: notesFormat != null ? notesFormat() : this.notesFormat,
       updatedAt: updatedAt ?? this.updatedAt,
     );
   }

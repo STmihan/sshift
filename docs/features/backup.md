@@ -49,7 +49,7 @@ deflated.
   ],
   "shifts": [
     {
-      "id": "…", "templateId": "…", "title": null, "color": null, "icon": null, "day": "2026-10-29",
+      "id": "…", "templateId": "…", "title": null, "color": null, "icon": null, "notesFormat": null, "day": "2026-10-29",
       "allDay": false, "startMinute": 540, "endMinute": 1020, "breakMinutes": 60,
       "notes": "", "location": "", "pay": { "type": "none", "amount": 0 },
       "reminderOffset": -60, "updatedAt": "…"
@@ -75,6 +75,8 @@ Rules:
 - `day` is an ISO date (`yyyy-MM-dd`), timestamps are UTC ISO-8601.
 - `title`, `color` and `icon` of a shift are optional: `null` or a missing key means "as in the shift type". Files written
   before these fields existed are imported as is; older app versions ignore the fields, so `formatVersion` stays 1.
+- `notesFormat` of shifts and events is optional formatting of `notes` (see `docs/features/notes.md`). It is dropped on
+  import when it is malformed or its text differs from `notes`.
 - `attachments` is omitted when the user exports without attachments.
 - The stored `path` of an attachment is not exported. On import the path is rebuilt with `attachmentRelativePath`
   (`<ownerId>/<id>_<safeName>`), the same helper `DriftAttachmentsRepository` uses.

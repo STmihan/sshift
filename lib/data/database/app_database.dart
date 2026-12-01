@@ -16,7 +16,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? driftDatabase(name: 'sshift'));
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -68,6 +68,12 @@ class AppDatabase extends _$AppDatabase {
     },
     from6To7: (m, schema) async {
       await _addColumnIfMissing(m, schema.shifts, schema.shifts.icon);
+    },
+    from7To8: (m, schema) async {
+      await transaction(() async {
+        await _addColumnIfMissing(m, schema.shifts, schema.shifts.notesFormat);
+        await _addColumnIfMissing(m, schema.events, schema.events.notesFormat);
+      });
     },
   );
 

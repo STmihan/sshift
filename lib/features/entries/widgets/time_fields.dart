@@ -24,6 +24,7 @@ class TimeFields extends StatelessWidget {
     this.reminder,
     this.onReminder,
     this.leading = const [],
+    this.trailing = const [],
     super.key,
   });
 
@@ -40,6 +41,7 @@ class TimeFields extends StatelessWidget {
   final Reminder? reminder;
   final ValueChanged<Reminder?>? onReminder;
   final List<Widget> leading;
+  final List<Widget> trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -108,6 +110,7 @@ class TimeFields extends StatelessWidget {
           ),
         if (reminderChanged != null)
           ...reminderRows(context: context, reminder: reminder, allDay: allDay, onChanged: reminderChanged),
+        ...trailing,
       ],
     );
   }

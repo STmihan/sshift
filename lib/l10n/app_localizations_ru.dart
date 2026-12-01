@@ -74,6 +74,42 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notes => 'Заметки';
 
   @override
+  String get notesBold => 'Жирный';
+
+  @override
+  String get notesItalic => 'Курсив';
+
+  @override
+  String get notesUnderline => 'Подчёркнутый';
+
+  @override
+  String get notesStrikethrough => 'Зачёркнутый';
+
+  @override
+  String get notesHeading => 'Заголовок';
+
+  @override
+  String get notesSubheading => 'Подзаголовок';
+
+  @override
+  String get notesBulletList => 'Маркированный список';
+
+  @override
+  String get notesNumberedList => 'Нумерованный список';
+
+  @override
+  String get notesChecklist => 'Чек-лист';
+
+  @override
+  String get notesClearFormat => 'Убрать форматирование';
+
+  @override
+  String get notesUndo => 'Отменить';
+
+  @override
+  String get notesRedo => 'Повторить';
+
+  @override
   String get location => 'Место';
 
   @override

@@ -986,6 +986,17 @@ class $ShiftsTable extends Shifts with TableInfo<$ShiftsTable, ShiftRow> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _notesFormatMeta = const VerificationMeta(
+    'notesFormat',
+  );
+  @override
+  late final GeneratedColumn<String> notesFormat = GeneratedColumn<String>(
+    'notes_format',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1004,6 +1015,7 @@ class $ShiftsTable extends Shifts with TableInfo<$ShiftsTable, ShiftRow> {
     title,
     color,
     icon,
+    notesFormat,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1143,6 +1155,15 @@ class $ShiftsTable extends Shifts with TableInfo<$ShiftsTable, ShiftRow> {
         icon.isAcceptableOrUnknown(data['icon']!, _iconMeta),
       );
     }
+    if (data.containsKey('notes_format')) {
+      context.handle(
+        _notesFormatMeta,
+        notesFormat.isAcceptableOrUnknown(
+          data['notes_format']!,
+          _notesFormatMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -1216,6 +1237,10 @@ class $ShiftsTable extends Shifts with TableInfo<$ShiftsTable, ShiftRow> {
         DriftSqlType.string,
         data['${effectivePrefix}icon'],
       ),
+      notesFormat: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes_format'],
+      ),
     );
   }
 
@@ -1242,6 +1267,7 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
   final String? title;
   final int? color;
   final String? icon;
+  final String? notesFormat;
   const ShiftRow({
     required this.id,
     required this.templateId,
@@ -1259,6 +1285,7 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
     this.title,
     this.color,
     this.icon,
+    this.notesFormat,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1287,6 +1314,9 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
     if (!nullToAbsent || icon != null) {
       map['icon'] = Variable<String>(icon);
     }
+    if (!nullToAbsent || notesFormat != null) {
+      map['notes_format'] = Variable<String>(notesFormat);
+    }
     return map;
   }
 
@@ -1314,6 +1344,9 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
           ? const Value.absent()
           : Value(color),
       icon: icon == null && nullToAbsent ? const Value.absent() : Value(icon),
+      notesFormat: notesFormat == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notesFormat),
     );
   }
 
@@ -1339,6 +1372,7 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
       title: serializer.fromJson<String?>(json['title']),
       color: serializer.fromJson<int?>(json['color']),
       icon: serializer.fromJson<String?>(json['icon']),
+      notesFormat: serializer.fromJson<String?>(json['notesFormat']),
     );
   }
   @override
@@ -1361,6 +1395,7 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
       'title': serializer.toJson<String?>(title),
       'color': serializer.toJson<int?>(color),
       'icon': serializer.toJson<String?>(icon),
+      'notesFormat': serializer.toJson<String?>(notesFormat),
     };
   }
 
@@ -1381,6 +1416,7 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
     Value<String?> title = const Value.absent(),
     Value<int?> color = const Value.absent(),
     Value<String?> icon = const Value.absent(),
+    Value<String?> notesFormat = const Value.absent(),
   }) => ShiftRow(
     id: id ?? this.id,
     templateId: templateId ?? this.templateId,
@@ -1400,6 +1436,7 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
     title: title.present ? title.value : this.title,
     color: color.present ? color.value : this.color,
     icon: icon.present ? icon.value : this.icon,
+    notesFormat: notesFormat.present ? notesFormat.value : this.notesFormat,
   );
   ShiftRow copyWithCompanion(ShiftsCompanion data) {
     return ShiftRow(
@@ -1427,6 +1464,9 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
       title: data.title.present ? data.title.value : this.title,
       color: data.color.present ? data.color.value : this.color,
       icon: data.icon.present ? data.icon.value : this.icon,
+      notesFormat: data.notesFormat.present
+          ? data.notesFormat.value
+          : this.notesFormat,
     );
   }
 
@@ -1448,7 +1488,8 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
           ..write('reminderOffset: $reminderOffset, ')
           ..write('title: $title, ')
           ..write('color: $color, ')
-          ..write('icon: $icon')
+          ..write('icon: $icon, ')
+          ..write('notesFormat: $notesFormat')
           ..write(')'))
         .toString();
   }
@@ -1471,6 +1512,7 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
     title,
     color,
     icon,
+    notesFormat,
   );
   @override
   bool operator ==(Object other) =>
@@ -1491,7 +1533,8 @@ class ShiftRow extends DataClass implements Insertable<ShiftRow> {
           other.reminderOffset == this.reminderOffset &&
           other.title == this.title &&
           other.color == this.color &&
-          other.icon == this.icon);
+          other.icon == this.icon &&
+          other.notesFormat == this.notesFormat);
 }
 
 class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
@@ -1511,6 +1554,7 @@ class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
   final Value<String?> title;
   final Value<int?> color;
   final Value<String?> icon;
+  final Value<String?> notesFormat;
   final Value<int> rowid;
   const ShiftsCompanion({
     this.id = const Value.absent(),
@@ -1529,6 +1573,7 @@ class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
     this.title = const Value.absent(),
     this.color = const Value.absent(),
     this.icon = const Value.absent(),
+    this.notesFormat = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ShiftsCompanion.insert({
@@ -1548,6 +1593,7 @@ class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
     this.title = const Value.absent(),
     this.color = const Value.absent(),
     this.icon = const Value.absent(),
+    this.notesFormat = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        templateId = Value(templateId),
@@ -1578,6 +1624,7 @@ class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
     Expression<String>? title,
     Expression<int>? color,
     Expression<String>? icon,
+    Expression<String>? notesFormat,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1597,6 +1644,7 @@ class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
       if (title != null) 'title': title,
       if (color != null) 'color': color,
       if (icon != null) 'icon': icon,
+      if (notesFormat != null) 'notes_format': notesFormat,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1618,6 +1666,7 @@ class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
     Value<String?>? title,
     Value<int?>? color,
     Value<String?>? icon,
+    Value<String?>? notesFormat,
     Value<int>? rowid,
   }) {
     return ShiftsCompanion(
@@ -1637,6 +1686,7 @@ class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
       title: title ?? this.title,
       color: color ?? this.color,
       icon: icon ?? this.icon,
+      notesFormat: notesFormat ?? this.notesFormat,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1692,6 +1742,9 @@ class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
     if (icon.present) {
       map['icon'] = Variable<String>(icon.value);
     }
+    if (notesFormat.present) {
+      map['notes_format'] = Variable<String>(notesFormat.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1717,6 +1770,7 @@ class ShiftsCompanion extends UpdateCompanion<ShiftRow> {
           ..write('title: $title, ')
           ..write('color: $color, ')
           ..write('icon: $icon, ')
+          ..write('notesFormat: $notesFormat, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1853,6 +1907,17 @@ class $EventsTable extends Events with TableInfo<$EventsTable, EventRow> {
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _notesFormatMeta = const VerificationMeta(
+    'notesFormat',
+  );
+  @override
+  late final GeneratedColumn<String> notesFormat = GeneratedColumn<String>(
+    'notes_format',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1867,6 +1932,7 @@ class $EventsTable extends Events with TableInfo<$EventsTable, EventRow> {
     payAmount,
     updatedAt,
     reminderOffset,
+    notesFormat,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1977,6 +2043,15 @@ class $EventsTable extends Events with TableInfo<$EventsTable, EventRow> {
         ),
       );
     }
+    if (data.containsKey('notes_format')) {
+      context.handle(
+        _notesFormatMeta,
+        notesFormat.isAcceptableOrUnknown(
+          data['notes_format']!,
+          _notesFormatMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -2034,6 +2109,10 @@ class $EventsTable extends Events with TableInfo<$EventsTable, EventRow> {
         DriftSqlType.int,
         data['${effectivePrefix}reminder_offset'],
       ),
+      notesFormat: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes_format'],
+      ),
     );
   }
 
@@ -2056,6 +2135,7 @@ class EventRow extends DataClass implements Insertable<EventRow> {
   final int payAmount;
   final DateTime updatedAt;
   final int? reminderOffset;
+  final String? notesFormat;
   const EventRow({
     required this.id,
     required this.day,
@@ -2069,6 +2149,7 @@ class EventRow extends DataClass implements Insertable<EventRow> {
     required this.payAmount,
     required this.updatedAt,
     this.reminderOffset,
+    this.notesFormat,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2086,6 +2167,9 @@ class EventRow extends DataClass implements Insertable<EventRow> {
     map['updated_at'] = Variable<DateTime>(updatedAt);
     if (!nullToAbsent || reminderOffset != null) {
       map['reminder_offset'] = Variable<int>(reminderOffset);
+    }
+    if (!nullToAbsent || notesFormat != null) {
+      map['notes_format'] = Variable<String>(notesFormat);
     }
     return map;
   }
@@ -2106,6 +2190,9 @@ class EventRow extends DataClass implements Insertable<EventRow> {
       reminderOffset: reminderOffset == null && nullToAbsent
           ? const Value.absent()
           : Value(reminderOffset),
+      notesFormat: notesFormat == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notesFormat),
     );
   }
 
@@ -2127,6 +2214,7 @@ class EventRow extends DataClass implements Insertable<EventRow> {
       payAmount: serializer.fromJson<int>(json['payAmount']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
       reminderOffset: serializer.fromJson<int?>(json['reminderOffset']),
+      notesFormat: serializer.fromJson<String?>(json['notesFormat']),
     );
   }
   @override
@@ -2145,6 +2233,7 @@ class EventRow extends DataClass implements Insertable<EventRow> {
       'payAmount': serializer.toJson<int>(payAmount),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
       'reminderOffset': serializer.toJson<int?>(reminderOffset),
+      'notesFormat': serializer.toJson<String?>(notesFormat),
     };
   }
 
@@ -2161,6 +2250,7 @@ class EventRow extends DataClass implements Insertable<EventRow> {
     int? payAmount,
     DateTime? updatedAt,
     Value<int?> reminderOffset = const Value.absent(),
+    Value<String?> notesFormat = const Value.absent(),
   }) => EventRow(
     id: id ?? this.id,
     day: day ?? this.day,
@@ -2176,6 +2266,7 @@ class EventRow extends DataClass implements Insertable<EventRow> {
     reminderOffset: reminderOffset.present
         ? reminderOffset.value
         : this.reminderOffset,
+    notesFormat: notesFormat.present ? notesFormat.value : this.notesFormat,
   );
   EventRow copyWithCompanion(EventsCompanion data) {
     return EventRow(
@@ -2195,6 +2286,9 @@ class EventRow extends DataClass implements Insertable<EventRow> {
       reminderOffset: data.reminderOffset.present
           ? data.reminderOffset.value
           : this.reminderOffset,
+      notesFormat: data.notesFormat.present
+          ? data.notesFormat.value
+          : this.notesFormat,
     );
   }
 
@@ -2212,7 +2306,8 @@ class EventRow extends DataClass implements Insertable<EventRow> {
           ..write('payType: $payType, ')
           ..write('payAmount: $payAmount, ')
           ..write('updatedAt: $updatedAt, ')
-          ..write('reminderOffset: $reminderOffset')
+          ..write('reminderOffset: $reminderOffset, ')
+          ..write('notesFormat: $notesFormat')
           ..write(')'))
         .toString();
   }
@@ -2231,6 +2326,7 @@ class EventRow extends DataClass implements Insertable<EventRow> {
     payAmount,
     updatedAt,
     reminderOffset,
+    notesFormat,
   );
   @override
   bool operator ==(Object other) =>
@@ -2247,7 +2343,8 @@ class EventRow extends DataClass implements Insertable<EventRow> {
           other.payType == this.payType &&
           other.payAmount == this.payAmount &&
           other.updatedAt == this.updatedAt &&
-          other.reminderOffset == this.reminderOffset);
+          other.reminderOffset == this.reminderOffset &&
+          other.notesFormat == this.notesFormat);
 }
 
 class EventsCompanion extends UpdateCompanion<EventRow> {
@@ -2263,6 +2360,7 @@ class EventsCompanion extends UpdateCompanion<EventRow> {
   final Value<int> payAmount;
   final Value<DateTime> updatedAt;
   final Value<int?> reminderOffset;
+  final Value<String?> notesFormat;
   final Value<int> rowid;
   const EventsCompanion({
     this.id = const Value.absent(),
@@ -2277,6 +2375,7 @@ class EventsCompanion extends UpdateCompanion<EventRow> {
     this.payAmount = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.reminderOffset = const Value.absent(),
+    this.notesFormat = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   EventsCompanion.insert({
@@ -2292,6 +2391,7 @@ class EventsCompanion extends UpdateCompanion<EventRow> {
     required int payAmount,
     required DateTime updatedAt,
     this.reminderOffset = const Value.absent(),
+    this.notesFormat = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        day = Value(day),
@@ -2317,6 +2417,7 @@ class EventsCompanion extends UpdateCompanion<EventRow> {
     Expression<int>? payAmount,
     Expression<DateTime>? updatedAt,
     Expression<int>? reminderOffset,
+    Expression<String>? notesFormat,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -2332,6 +2433,7 @@ class EventsCompanion extends UpdateCompanion<EventRow> {
       if (payAmount != null) 'pay_amount': payAmount,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (reminderOffset != null) 'reminder_offset': reminderOffset,
+      if (notesFormat != null) 'notes_format': notesFormat,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2349,6 +2451,7 @@ class EventsCompanion extends UpdateCompanion<EventRow> {
     Value<int>? payAmount,
     Value<DateTime>? updatedAt,
     Value<int?>? reminderOffset,
+    Value<String?>? notesFormat,
     Value<int>? rowid,
   }) {
     return EventsCompanion(
@@ -2364,6 +2467,7 @@ class EventsCompanion extends UpdateCompanion<EventRow> {
       payAmount: payAmount ?? this.payAmount,
       updatedAt: updatedAt ?? this.updatedAt,
       reminderOffset: reminderOffset ?? this.reminderOffset,
+      notesFormat: notesFormat ?? this.notesFormat,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2407,6 +2511,9 @@ class EventsCompanion extends UpdateCompanion<EventRow> {
     if (reminderOffset.present) {
       map['reminder_offset'] = Variable<int>(reminderOffset.value);
     }
+    if (notesFormat.present) {
+      map['notes_format'] = Variable<String>(notesFormat.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2428,6 +2535,7 @@ class EventsCompanion extends UpdateCompanion<EventRow> {
           ..write('payAmount: $payAmount, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('reminderOffset: $reminderOffset, ')
+          ..write('notesFormat: $notesFormat, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -3594,6 +3702,7 @@ typedef $$ShiftsTableCreateCompanionBuilder =
       Value<String?> title,
       Value<int?> color,
       Value<String?> icon,
+      Value<String?> notesFormat,
       Value<int> rowid,
     });
 typedef $$ShiftsTableUpdateCompanionBuilder =
@@ -3614,6 +3723,7 @@ typedef $$ShiftsTableUpdateCompanionBuilder =
       Value<String?> title,
       Value<int?> color,
       Value<String?> icon,
+      Value<String?> notesFormat,
       Value<int> rowid,
     });
 
@@ -3703,6 +3813,11 @@ class $$ShiftsTableFilterComposer
 
   ColumnFilters<String> get icon => $composableBuilder(
     column: $table.icon,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notesFormat => $composableBuilder(
+    column: $table.notesFormat,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -3795,6 +3910,11 @@ class $$ShiftsTableOrderingComposer
     column: $table.icon,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get notesFormat => $composableBuilder(
+    column: $table.notesFormat,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$ShiftsTableAnnotationComposer
@@ -3861,6 +3981,11 @@ class $$ShiftsTableAnnotationComposer
 
   GeneratedColumn<String> get icon =>
       $composableBuilder(column: $table.icon, builder: (column) => column);
+
+  GeneratedColumn<String> get notesFormat => $composableBuilder(
+    column: $table.notesFormat,
+    builder: (column) => column,
+  );
 }
 
 class $$ShiftsTableTableManager
@@ -3907,6 +4032,7 @@ class $$ShiftsTableTableManager
                 Value<String?> title = const Value.absent(),
                 Value<int?> color = const Value.absent(),
                 Value<String?> icon = const Value.absent(),
+                Value<String?> notesFormat = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ShiftsCompanion(
                 id: id,
@@ -3925,6 +4051,7 @@ class $$ShiftsTableTableManager
                 title: title,
                 color: color,
                 icon: icon,
+                notesFormat: notesFormat,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -3945,6 +4072,7 @@ class $$ShiftsTableTableManager
                 Value<String?> title = const Value.absent(),
                 Value<int?> color = const Value.absent(),
                 Value<String?> icon = const Value.absent(),
+                Value<String?> notesFormat = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ShiftsCompanion.insert(
                 id: id,
@@ -3963,6 +4091,7 @@ class $$ShiftsTableTableManager
                 title: title,
                 color: color,
                 icon: icon,
+                notesFormat: notesFormat,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -4010,6 +4139,7 @@ typedef $$EventsTableCreateCompanionBuilder =
       required int payAmount,
       required DateTime updatedAt,
       Value<int?> reminderOffset,
+      Value<String?> notesFormat,
       Value<int> rowid,
     });
 typedef $$EventsTableUpdateCompanionBuilder =
@@ -4026,6 +4156,7 @@ typedef $$EventsTableUpdateCompanionBuilder =
       Value<int> payAmount,
       Value<DateTime> updatedAt,
       Value<int?> reminderOffset,
+      Value<String?> notesFormat,
       Value<int> rowid,
     });
 
@@ -4095,6 +4226,11 @@ class $$EventsTableFilterComposer
 
   ColumnFilters<int> get reminderOffset => $composableBuilder(
     column: $table.reminderOffset,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notesFormat => $composableBuilder(
+    column: $table.notesFormat,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -4167,6 +4303,11 @@ class $$EventsTableOrderingComposer
     column: $table.reminderOffset,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get notesFormat => $composableBuilder(
+    column: $table.notesFormat,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$EventsTableAnnotationComposer
@@ -4217,6 +4358,11 @@ class $$EventsTableAnnotationComposer
     column: $table.reminderOffset,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get notesFormat => $composableBuilder(
+    column: $table.notesFormat,
+    builder: (column) => column,
+  );
 }
 
 class $$EventsTableTableManager
@@ -4259,6 +4405,7 @@ class $$EventsTableTableManager
                 Value<int> payAmount = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int?> reminderOffset = const Value.absent(),
+                Value<String?> notesFormat = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => EventsCompanion(
                 id: id,
@@ -4273,6 +4420,7 @@ class $$EventsTableTableManager
                 payAmount: payAmount,
                 updatedAt: updatedAt,
                 reminderOffset: reminderOffset,
+                notesFormat: notesFormat,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -4289,6 +4437,7 @@ class $$EventsTableTableManager
                 required int payAmount,
                 required DateTime updatedAt,
                 Value<int?> reminderOffset = const Value.absent(),
+                Value<String?> notesFormat = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => EventsCompanion.insert(
                 id: id,
@@ -4303,6 +4452,7 @@ class $$EventsTableTableManager
                 payAmount: payAmount,
                 updatedAt: updatedAt,
                 reminderOffset: reminderOffset,
+                notesFormat: notesFormat,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

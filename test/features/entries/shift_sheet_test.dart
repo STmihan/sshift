@@ -1,5 +1,6 @@
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -11,7 +12,9 @@ import 'package:sshift/data/database/app_database.dart';
 import 'package:sshift/data/settings/settings_store.dart';
 import 'package:sshift/domain/models/shift.dart';
 import 'package:sshift/domain/models/shift_template.dart';
+import 'package:sshift/features/entries/notes/notes_toolbar.dart';
 import 'package:sshift/features/entries/shift_sheet.dart';
+import 'package:sshift/features/entries/widgets/notes_card.dart';
 import 'package:sshift/features/templates/templates_providers.dart';
 import 'package:sshift/l10n/app_localizations.dart';
 
@@ -39,7 +42,10 @@ void main() {
         ],
         child: MaterialApp(
           theme: buildTheme(Brightness.light),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: const [
+            ...AppLocalizations.localizationsDelegates,
+            FlutterQuillLocalizations.delegate,
+          ],
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(body: ShiftSheet(shift: shift)),
         ),
@@ -126,6 +132,23 @@ void main() {
     await openSheet(tester, shift);
     await tester.enterText(iconField(), '');
     expect((await save(tester)).icon, isNull);
+  });
+
+  testWidgets('saves notes, their format and the location', (tester) async {
+    await openSheet(tester, shiftOn(day));
+    await tester.enterText(find.byType(TextField).at(2), ' Mall ');
+    await tester.tap(find.byType(NotesCard));
+    await tester.pumpAndSettle();
+    tester.widget<NotesToolbar>(find.byType(NotesToolbar)).controller
+      ..replaceText(0, 0, 'Call', null)
+      ..updateSelection(const TextSelection(baseOffset: 0, extentOffset: 4), ChangeSource.local)
+      ..formatSelection(Attribute.bold);
+    await tester.tap(find.byIcon(Icons.check_rounded));
+    await tester.pumpAndSettle();
+    final row = await save(tester);
+
+    expect((row.notes, row.location), ('Call', 'Mall'));
+    expect(row.notesFormat, contains('bold'));
   });
 
   testWidgets('saving without changes keeps following the type', (tester) async {

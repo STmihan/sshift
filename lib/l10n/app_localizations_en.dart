@@ -74,6 +74,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notes => 'Notes';
 
   @override
+  String get notesBold => 'Bold';
+
+  @override
+  String get notesItalic => 'Italic';
+
+  @override
+  String get notesUnderline => 'Underline';
+
+  @override
+  String get notesStrikethrough => 'Strikethrough';
+
+  @override
+  String get notesHeading => 'Heading';
+
+  @override
+  String get notesSubheading => 'Subheading';
+
+  @override
+  String get notesBulletList => 'Bullet list';
+
+  @override
+  String get notesNumberedList => 'Numbered list';
+
+  @override
+  String get notesChecklist => 'Checklist';
+
+  @override
+  String get notesClearFormat => 'Clear formatting';
+
+  @override
+  String get notesUndo => 'Undo';
+
+  @override
+  String get notesRedo => 'Redo';
+
+  @override
   String get location => 'Location';
 
   @override

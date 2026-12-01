@@ -218,6 +218,78 @@ abstract class AppLocalizations {
   /// **'Notes'**
   String get notes;
 
+  /// No description provided for @notesBold.
+  ///
+  /// In en, this message translates to:
+  /// **'Bold'**
+  String get notesBold;
+
+  /// No description provided for @notesItalic.
+  ///
+  /// In en, this message translates to:
+  /// **'Italic'**
+  String get notesItalic;
+
+  /// No description provided for @notesUnderline.
+  ///
+  /// In en, this message translates to:
+  /// **'Underline'**
+  String get notesUnderline;
+
+  /// No description provided for @notesStrikethrough.
+  ///
+  /// In en, this message translates to:
+  /// **'Strikethrough'**
+  String get notesStrikethrough;
+
+  /// No description provided for @notesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Heading'**
+  String get notesHeading;
+
+  /// No description provided for @notesSubheading.
+  ///
+  /// In en, this message translates to:
+  /// **'Subheading'**
+  String get notesSubheading;
+
+  /// No description provided for @notesBulletList.
+  ///
+  /// In en, this message translates to:
+  /// **'Bullet list'**
+  String get notesBulletList;
+
+  /// No description provided for @notesNumberedList.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbered list'**
+  String get notesNumberedList;
+
+  /// No description provided for @notesChecklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist'**
+  String get notesChecklist;
+
+  /// No description provided for @notesClearFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear formatting'**
+  String get notesClearFormat;
+
+  /// No description provided for @notesUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get notesUndo;
+
+  /// No description provided for @notesRedo.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo'**
+  String get notesRedo;
+
   /// No description provided for @location.
   ///
   /// In en, this message translates to:
