@@ -22,6 +22,7 @@ class Shift with TimeSpan {
     this.title,
     this.color,
     this.icon,
+    this.notesFormat,
   });
 
   final String id;
@@ -42,6 +43,7 @@ class Shift with TimeSpan {
   final String? title;
   final int? color;
   final String? icon;
+  final String? notesFormat;
   final DateTime updatedAt;
 
   int get earned => pay.totalFor(workedMinutes);
@@ -59,6 +61,7 @@ class Shift with TimeSpan {
     String? Function()? title,
     int? Function()? color,
     String? Function()? icon,
+    String? Function()? notesFormat,
     DateTime? updatedAt,
   }) {
     return Shift(
@@ -76,6 +79,7 @@ class Shift with TimeSpan {
       title: title != null ? title() : this.title,
       color: color != null ? color() : this.color,
       icon: icon != null ? icon() : this.icon,
+      notesFormat: notesFormat != null ? notesFormat() : this.notesFormat,
       updatedAt: updatedAt ?? this.updatedAt,
     );
   }

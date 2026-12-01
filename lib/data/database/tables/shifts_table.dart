@@ -20,6 +20,7 @@ class Shifts extends Table {
   TextColumn get title => text().nullable()();
   IntColumn get color => integer().nullable()();
   TextColumn get icon => text().nullable()();
+  TextColumn get notesFormat => text().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};

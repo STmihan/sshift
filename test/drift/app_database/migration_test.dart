@@ -11,6 +11,7 @@ import 'generated/schema_v4.dart' as v4;
 import 'generated/schema_v5.dart' as v5;
 import 'generated/schema_v6.dart' as v6;
 import 'generated/schema_v7.dart' as v7;
+import 'generated/schema_v8.dart' as v8;
 
 const _updatedAt = 1792000000;
 
@@ -351,6 +352,63 @@ void main() {
         expect((shift.title, shift.color), ('Extra', 1));
         expect(shift.notes, 'Notes');
         expect(shift.icon, isNull);
+      },
+    );
+  });
+
+  test('users on schema v7 keep notes and get no notes format', () async {
+    await verifier.testWithDataIntegrity(
+      oldVersion: 7,
+      newVersion: 8,
+      createOld: v7.DatabaseAtV7.new,
+      createNew: v8.DatabaseAtV8.new,
+      openTestedDatabase: AppDatabase.new,
+      createItems: (batch, oldDb) {
+        batch
+          ..insert(
+            oldDb.shifts,
+            const v7.ShiftsData(
+              id: 's1',
+              templateId: 't1',
+              day: 20261022,
+              allDay: 0,
+              startMinute: 600,
+              endMinute: 1260,
+              breakMinutes: 30,
+              notes: 'Notes',
+              location: 'Office',
+              payType: 1,
+              payAmount: 350000,
+              updatedAt: _updatedAt,
+              title: 'Extra',
+              color: 1,
+              icon: 'EX',
+            ),
+          )
+          ..insert(
+            oldDb.events,
+            const v7.EventsData(
+              id: 'e1',
+              day: 20261022,
+              title: 'Meeting',
+              allDay: 0,
+              startMinute: 900,
+              endMinute: 960,
+              notes: 'Event notes',
+              location: '',
+              payType: 0,
+              payAmount: 0,
+              updatedAt: _updatedAt,
+            ),
+          );
+      },
+      validateItems: (newDb) async {
+        final shift = (await newDb.select(newDb.shifts).get()).single;
+        final event = (await newDb.select(newDb.events).get()).single;
+
+        expect((shift.notes, shift.title, shift.color, shift.icon), ('Notes', 'Extra', 1, 'EX'));
+        expect(event.notes, 'Event notes');
+        expect((shift.notesFormat, event.notesFormat), (null, null));
       },
     );
   });

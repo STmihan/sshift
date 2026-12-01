@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:archive/archive_io.dart';
 import 'package:cross_file/cross_file.dart';
+import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
@@ -23,6 +24,7 @@ import 'package:sshift/domain/models/shift.dart';
 import 'package:sshift/domain/models/shift_template.dart';
 
 const _appVersion = '1.4.0';
+const _boldNotes = '[{"insert":"Notes","attributes":{"bold":true}},{"insert":"\\n"}]';
 
 ShiftTemplate _template(String id) {
   return ShiftTemplate(
@@ -197,6 +199,22 @@ void main() {
 
       expect((await dump())['shifts'], original['shifts']);
     }
+  });
+
+  test('notes format survives export and is dropped when it does not match the notes', () async {
+    await templates.upsert(_template('t1'));
+    await schedule.upsertShift(_shift('s1', 't1').copyWith(notesFormat: () => _boldNotes));
+    await schedule.upsertEvent(_event('e1').copyWith(notes: 'Notes', notesFormat: () => _boldNotes));
+    final original = await dump();
+    final path = await backup.export(includeAttachments: false, appVersion: _appVersion);
+
+    await backup.restore(path, BackupImportMode.replace);
+    expect(await dump(), original);
+
+    await db.update(db.shifts).write(const ShiftsCompanion(notes: Value('Edited by an older build')));
+    final shift = (await schedule.getShifts(DateTime(2026, 10, 29), DateTime(2026, 10, 30))).single;
+
+    expect((shift.notes, shift.notesFormat), ('Edited by an older build', null));
   });
 
   test('backup made before own titles and colors is imported', () async {

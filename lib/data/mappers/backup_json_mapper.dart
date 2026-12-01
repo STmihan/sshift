@@ -1,4 +1,5 @@
 import '../../core/utils/dates.dart';
+import '../../core/utils/notes_format.dart';
 import '../../domain/models/attachment.dart';
 import '../../domain/models/attachment_owner.dart';
 import '../../domain/models/attachment_owner_type.dart';
@@ -116,6 +117,7 @@ _Json _shiftToJson(Shift s) {
     'endMinute': s.endMinute,
     'breakMinutes': s.breakMinutes,
     'notes': s.notes,
+    'notesFormat': s.notesFormat,
     'location': s.location,
     'pay': _payToJson(s.pay),
     'reminderOffset': s.reminder?.offsetMinutes,
@@ -142,6 +144,7 @@ Shift _shiftFromJson(_Json json) {
     endMinute: _read<int>(json, 'endMinute'),
     breakMinutes: _read<int>(json, 'breakMinutes'),
     notes: _read<String>(json, 'notes'),
+    notesFormat: validNotesFormat(_read<String?>(json, 'notesFormat'), notes: _read<String>(json, 'notes')),
     location: _read<String>(json, 'location'),
     pay: _payFromJson(json),
     reminder: reminderFromColumn(_read<int?>(json, 'reminderOffset')),
@@ -158,6 +161,7 @@ _Json _eventToJson(CalendarEvent e) {
     'startMinute': e.startMinute,
     'endMinute': e.endMinute,
     'notes': e.notes,
+    'notesFormat': e.notesFormat,
     'location': e.location,
     'pay': _payToJson(e.pay),
     'reminderOffset': e.reminder?.offsetMinutes,
@@ -174,6 +178,7 @@ CalendarEvent _eventFromJson(_Json json) {
     startMinute: _read<int>(json, 'startMinute'),
     endMinute: _read<int>(json, 'endMinute'),
     notes: _read<String>(json, 'notes'),
+    notesFormat: validNotesFormat(_read<String?>(json, 'notesFormat'), notes: _read<String>(json, 'notes')),
     location: _read<String>(json, 'location'),
     pay: _payFromJson(json),
     reminder: reminderFromColumn(_read<int?>(json, 'reminderOffset')),

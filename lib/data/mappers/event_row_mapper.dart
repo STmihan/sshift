@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 
 import '../../core/utils/dates.dart';
+import '../../core/utils/notes_format.dart';
 import '../../domain/models/calendar_event.dart';
 import '../database/app_database.dart';
 import 'pay_mapper.dart';
@@ -19,6 +20,7 @@ CalendarEvent eventFromRow(EventRow row) {
     pay: payFromColumns(row.payType, row.payAmount),
     updatedAt: row.updatedAt,
     reminder: reminderFromColumn(row.reminderOffset),
+    notesFormat: validNotesFormat(row.notesFormat, notes: row.notes),
   );
 }
 
@@ -36,5 +38,6 @@ EventsCompanion eventToCompanion(CalendarEvent e) {
     payAmount: e.pay.amount,
     updatedAt: e.updatedAt,
     reminderOffset: Value(e.reminder?.offsetMinutes),
+    notesFormat: Value(e.notesFormat),
   );
 }
