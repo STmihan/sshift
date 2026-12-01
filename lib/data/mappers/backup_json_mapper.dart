@@ -107,6 +107,8 @@ _Json _shiftToJson(Shift s) {
   return {
     'id': s.id,
     'templateId': s.templateId,
+    'title': s.title,
+    'color': s.color,
     'day': isoDate(s.day),
     'allDay': s.allDay,
     'startMinute': s.startMinute,
@@ -120,10 +122,18 @@ _Json _shiftToJson(Shift s) {
   };
 }
 
+String? _normalizedTitle(String? title) {
+  final trimmed = title?.trim();
+
+  return trimmed == null || trimmed.isEmpty ? null : trimmed;
+}
+
 Shift _shiftFromJson(_Json json) {
   return Shift(
     id: _id(json, 'id'),
     templateId: _id(json, 'templateId'),
+    title: _normalizedTitle(_read<String?>(json, 'title')),
+    color: _read<int?>(json, 'color'),
     day: _dayFromJson(json, 'day'),
     allDay: _read<bool>(json, 'allDay'),
     startMinute: _read<int>(json, 'startMinute'),

@@ -20,6 +20,8 @@ Shift shiftFromRow(ShiftRow row) {
     pay: payFromColumns(row.payType, row.payAmount),
     updatedAt: row.updatedAt,
     reminder: reminderFromColumn(row.reminderOffset),
+    title: row.title,
+    color: row.color,
   );
 }
 
@@ -38,5 +40,7 @@ ShiftsCompanion shiftToCompanion(Shift s) {
     payAmount: s.pay.amount,
     updatedAt: s.updatedAt,
     reminderOffset: Value(s.reminder?.offsetMinutes),
+    title: Value(s.title),
+    color: Value(s.color),
   );
 }

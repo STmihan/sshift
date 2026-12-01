@@ -17,6 +17,8 @@ class Shifts extends Table {
   IntColumn get payAmount => integer()();
   DateTimeColumn get updatedAt => dateTime()();
   IntColumn get reminderOffset => integer().nullable()();
+  TextColumn get title => text().nullable()();
+  IntColumn get color => integer().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};

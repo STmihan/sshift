@@ -15,7 +15,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? driftDatabase(name: 'sshift'));
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -39,13 +39,32 @@ class AppDatabase extends _$AppDatabase {
         await m.createIndex(schema.attachmentsOwner);
       },
       from3To4: (m, schema) async {
-        await m.addColumn(schema.shiftTemplates, schema.shiftTemplates.reminderOffset);
-        await m.addColumn(schema.shifts, schema.shifts.reminderOffset);
-        await m.addColumn(schema.events, schema.events.reminderOffset);
+        await transaction(() async {
+          await _addColumnIfMissing(m, schema.shiftTemplates, schema.shiftTemplates.reminderOffset);
+          await _addColumnIfMissing(m, schema.shifts, schema.shifts.reminderOffset);
+          await _addColumnIfMissing(m, schema.events, schema.events.reminderOffset);
+        });
       },
       from4To5: (m, schema) async {
         await m.createTable(schema.settings);
       },
+      from5To6: (m, schema) async {
+        await transaction(() async {
+          await _addColumnIfMissing(m, schema.shifts, schema.shifts.title);
+          await _addColumnIfMissing(m, schema.shifts, schema.shifts.color);
+        });
+      },
     ),
   );
+
+  Future<void> _addColumnIfMissing(Migrator m, TableInfo<Table, Object?> table, GeneratedColumn<Object> column) async {
+    final existing = await customSelect('PRAGMA table_info(${table.actualTableName})').get();
+    final alreadyAdded = existing.any((row) => row.read<String>('name') == column.name);
+
+    if (alreadyAdded) {
+      return;
+    }
+
+    await m.addColumn(table, column);
+  }
 }
