@@ -306,6 +306,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get currency => 'Валюта';
 
   @override
+  String get compactMode => 'Компактный режим';
+
+  @override
   String get system => 'Системный';
 
   @override

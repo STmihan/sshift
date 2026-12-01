@@ -86,6 +86,7 @@
   "timeFormat24": "24 часа",
   "timeFormat12": "12 часов (AM/PM)",
   "currency": "Валюта",
+  "compactMode": "Компактный режим",
   "system": "Системный",
   "themeLight": "Светлая",
   "themeDark": "Тёмная",

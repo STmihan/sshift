@@ -9,6 +9,7 @@ import '../../../domain/models/shift.dart';
 import '../../schedule/day_range.dart';
 import '../../schedule/schedule_providers.dart';
 import '../../schedule/shift_appearance.dart';
+import '../../settings/settings_controller.dart';
 import '../../templates/templates_providers.dart';
 import '../layout/cell_text_measurer.dart';
 import '../layout/day_items_expansion.dart';
@@ -70,6 +71,7 @@ class _MonthGridState extends ConsumerState<MonthGrid> {
     final events = ref.watch(eventsInRangeProvider(range)).value ?? const [];
     final templates = ref.watch(templatesByIdProvider);
     final selectedDay = ref.watch(selectedDayProvider);
+    final compactShifts = ref.watch(settingsProvider.select((s) => s.compactCalendar));
     final painting = ref.watch(paintModeProvider) != null;
     final now = today();
 
@@ -107,6 +109,7 @@ class _MonthGridState extends ConsumerState<MonthGrid> {
             expandDayItems(
               dayItems,
               weekHeight: heights[w],
+              compactShifts: compactShifts,
               metrics: metrics,
               titleOf: (shift) => ShiftAppearance.of(shift, templates).title,
             ),

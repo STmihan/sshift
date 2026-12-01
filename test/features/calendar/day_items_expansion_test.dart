@@ -22,10 +22,12 @@ List<DayItem> _expand(
   required double weekHeight,
   Map<String, int> lines = const {},
   bool painting = false,
+  bool compactShifts = false,
 }) {
   return expandDayItems(
     dayItemsFor(shifts, events, painting: painting),
     weekHeight: weekHeight,
+    compactShifts: compactShifts,
     metrics: FakeCellTextMetrics(lines),
     titleOf: (_) => 'Shift',
   );
@@ -54,6 +56,20 @@ void main() {
 
     expect(item.showTime, isFalse);
     expect(item.titleFit!.lines, 2);
+  });
+
+  test('compact mode keeps shift icons while events still grow', () {
+    final items = _expand(
+      [_shift],
+      [_event('Long')],
+      weekHeight: 120,
+      lines: {'Shift': 1, 'Long': 3},
+      compactShifts: true,
+    );
+
+    expect(items.first.titleFit, isNull);
+    expect(items.first.showTime, isTrue);
+    expect(items.last.titleFit!.lines, 3);
   });
 
   test('shift with an event shows its time when there is room', () {

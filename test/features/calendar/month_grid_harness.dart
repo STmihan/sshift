@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sshift/core/theme/app_theme.dart';
 import 'package:sshift/core/theme/shift_colors.dart';
 import 'package:sshift/core/widgets/time_format_scope.dart';
+import 'package:sshift/domain/models/app_settings.dart';
 import 'package:sshift/domain/models/calendar_event.dart';
 import 'package:sshift/domain/models/shift.dart';
 import 'package:sshift/domain/models/shift_template.dart';
@@ -14,11 +15,23 @@ import 'package:sshift/domain/models/time_format.dart';
 import 'package:sshift/features/calendar/widgets/month_grid.dart';
 import 'package:sshift/features/schedule/day_range.dart';
 import 'package:sshift/features/schedule/schedule_providers.dart';
+import 'package:sshift/features/settings/settings_controller.dart';
 import 'package:sshift/features/templates/templates_providers.dart';
 import 'package:sshift/l10n/app_localizations.dart';
 
+class FakeSettingsController extends SettingsController {
+  FakeSettingsController(this.settings);
+
+  final AppSettings settings;
+
+  @override
+  AppSettings build() {
+    return settings;
+  }
+}
+
 class MonthGridHarness {
-  MonthGridHarness({List<Shift> shifts = const [], List<CalendarEvent> events = const []}) {
+  MonthGridHarness({List<Shift> shifts = const [], List<CalendarEvent> events = const [], bool compact = false}) {
     final range = monthGridRange(month, firstDayOfWeek);
 
     overrides = [
@@ -31,6 +44,7 @@ class MonthGridHarness {
         yield events;
         yield* _events.stream;
       }),
+      settingsProvider.overrideWith(() => FakeSettingsController(AppSettings(compactCalendar: compact))),
     ];
   }
 

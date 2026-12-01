@@ -243,6 +243,13 @@ class SettingsScreen extends ConsumerWidget {
                             }
                           },
                         ),
+                        SwitchRow(
+                          label: l.compactMode,
+                          value: settings.compactCalendar,
+                          onChanged: (value) {
+                            unawaited(controller.update((s) => s.copyWith(compactCalendar: value)));
+                          },
+                        ),
                       ],
                     ),
                     const SizedBox(height: 12),

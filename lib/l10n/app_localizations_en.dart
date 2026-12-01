@@ -298,6 +298,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get currency => 'Currency';
 
   @override
+  String get compactMode => 'Compact mode';
+
+  @override
   String get system => 'System';
 
   @override

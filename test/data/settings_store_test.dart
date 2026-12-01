@@ -25,6 +25,7 @@ void main() {
     expect(settings.currency, AppSettings.defaultCurrency);
     expect(settings.timeFormat, TimeFormat.system);
     expect(settings.notificationsEnabled, isTrue);
+    expect(settings.compactCalendar, isFalse);
     expect(settings.updateChannel, UpdateChannel.stable);
   });
 
@@ -36,6 +37,7 @@ void main() {
         firstDayOfWeek: 1,
         timeFormat: TimeFormat.hours24,
         notificationsEnabled: false,
+        compactCalendar: true,
         updateChannel: UpdateChannel.dev,
       ),
     );
@@ -47,14 +49,15 @@ void main() {
     expect(settings.firstDayOfWeek, 1);
     expect(settings.timeFormat, TimeFormat.hours24);
     expect(settings.notificationsEnabled, isFalse);
+    expect(settings.compactCalendar, isTrue);
     expect(settings.updateChannel, UpdateChannel.dev);
   });
 
   test('clearing an optional setting removes it', () async {
     final repository = StoredSettingsRepository(await SettingsStore.open(db));
 
-    await repository.save(const AppSettings(languageCode: 'ru'));
-    await repository.save(const AppSettings());
+    await repository.save(const AppSettings(languageCode: 'ru', compactCalendar: false));
+    await repository.save(const AppSettings(compactCalendar: false));
 
     expect(StoredSettingsRepository(await SettingsStore.open(db)).load().languageCode, isNull);
   });

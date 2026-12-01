@@ -14,9 +14,11 @@ class AppSettings {
     this.autoCheckUpdates = true,
     this.updateChannel = UpdateChannel.stable,
     this.notificationsEnabled = true,
+    required this.compactCalendar,
   });
 
   static const defaultCurrency = 'RUB';
+  static const defaultCompactCalendar = false;
   static const supportedCurrencies = ['RUB', 'USD', 'EUR', 'GBP', 'KZT', 'UAH', 'BYN', 'GEL', 'TRY', 'PHP'];
 
   final String? languageCode;
@@ -27,6 +29,7 @@ class AppSettings {
   final bool autoCheckUpdates;
   final UpdateChannel updateChannel;
   final bool notificationsEnabled;
+  final bool compactCalendar;
 
   Locale? get locale => languageCode == null ? null : Locale(languageCode!);
 
@@ -39,6 +42,7 @@ class AppSettings {
     bool? autoCheckUpdates,
     UpdateChannel? updateChannel,
     bool? notificationsEnabled,
+    bool? compactCalendar,
   }) {
     return AppSettings(
       languageCode: languageCode != null ? languageCode() : this.languageCode,
@@ -49,6 +53,7 @@ class AppSettings {
       autoCheckUpdates: autoCheckUpdates ?? this.autoCheckUpdates,
       updateChannel: updateChannel ?? this.updateChannel,
       notificationsEnabled: notificationsEnabled ?? this.notificationsEnabled,
+      compactCalendar: compactCalendar ?? this.compactCalendar,
     );
   }
 }

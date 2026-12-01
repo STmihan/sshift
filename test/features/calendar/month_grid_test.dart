@@ -33,6 +33,16 @@ void main() {
       expect(find.text(MonthGridHarness.templateIcon), findsNothing);
     });
 
+    testWidgets('shows the icon in compact mode', (tester) async {
+      final harness = MonthGridHarness(shifts: [testShift(day)], compact: true);
+
+      await harness.pump(tester, width: 700);
+      await tester.pumpAndSettle();
+
+      expect(find.text(MonthGridHarness.templateIcon), findsOneWidget);
+      expect(find.text(MonthGridHarness.templateTitle), findsNothing);
+    });
+
     testWidgets('shows the time of a timed shift', (tester) async {
       final harness = MonthGridHarness(shifts: [testShift(day)]);
 
@@ -56,17 +66,19 @@ void main() {
   group('EventLine', () {
     const title = 'Team lunch with everyone today';
 
-    testWidgets('long title spans several lines', (tester) async {
-      final harness = MonthGridHarness(events: [testEvent(day, title)]);
+    for (final compact in [false, true]) {
+      testWidgets('long title spans several lines, compact: $compact', (tester) async {
+        final harness = MonthGridHarness(events: [testEvent(day, title)], compact: compact);
 
-      await harness.pump(tester, width: 700);
-      await tester.pumpAndSettle();
+        await harness.pump(tester, width: 700);
+        await tester.pumpAndSettle();
 
-      final text = tester.widget<Text>(find.text(title));
+        final text = tester.widget<Text>(find.text(title));
 
-      expect(text.maxLines, greaterThan(1));
-      expect(tester.getSize(find.text(title)).height, greaterThan(text.style!.fontSize! * 2));
-    });
+        expect(text.maxLines, greaterThan(1));
+        expect(tester.getSize(find.text(title)).height, greaterThan(text.style!.fontSize! * 2));
+      });
+    }
   });
 
   group('MonthGrid', () {

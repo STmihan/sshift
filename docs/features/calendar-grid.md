@@ -6,8 +6,11 @@ Week heights are calculated from the minimal items only (`dayItemsFor`, `fillWee
 `expandDayItems` then distributes the free height of the week inside each day:
 
 1. start time of every shift that is not all-day;
-2. shift titles instead of icons, only when the whole title fits without splitting words;
+2. shift titles instead of icons, only when the whole title fits without splitting words (skipped in compact mode);
 3. event titles, one line at a time in turn, so several events share the space.
+
+Settings → "Compact mode" (`AppSettings.compactCalendar`, off by default) keeps the icon for every shift. The start time
+and event titles behave the same in both modes.
 
 Text is measured by `CellTextMeasurer` with the system font scale. Smaller font sizes are tried before a shift title
 falls back to the icon or an event title splits a word. Sizes and limits are in `layout/month_layout.dart`.

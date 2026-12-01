@@ -18,7 +18,7 @@ class SettingsController extends Notifier<AppSettings> {
     talker.info(
       'Settings: lang=${state.languageCode} theme=${state.themeMode.name} '
       'currency=${state.currency} firstDay=${state.firstDayOfWeek} time=${state.timeFormat.name} '
-      'updates=${state.updateChannel.name}',
+      'updates=${state.updateChannel.name} compact=${state.compactCalendar}',
     );
   }
 }

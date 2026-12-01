@@ -554,6 +554,12 @@ abstract class AppLocalizations {
   /// **'Currency'**
   String get currency;
 
+  /// No description provided for @compactMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact mode'**
+  String get compactMode;
+
   /// No description provided for @system.
   ///
   /// In en, this message translates to:
