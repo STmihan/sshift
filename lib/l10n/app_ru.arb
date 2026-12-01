@@ -58,6 +58,8 @@
   "deleteAttachment": "Удалить файл?",
   "openFileFailed": "Не удалось открыть файл",
 
+  "deleteShiftsTitle": "{count, plural, =1{Удалить смену?} other{Удалить смены?}}",
+  "deleteShiftsBody": "{count, plural, =1{Вместе с ней удалятся её название, цвет, заметки и файлы.} other{Удалятся все смены этого типа за этот день вместе с заметками и файлами.}}",
   "deleteShiftTypeTitle": "Удалить тип смены?",
   "deleteShiftTypeBody": "Все смены этого типа также будут удалены из календаря.",
 

@@ -68,6 +68,10 @@
   "deleteAttachment": "Delete file?",
   "openFileFailed": "Can't open the file",
 
+  "deleteShiftsTitle": "{count, plural, =1{Delete shift?} other{Delete shifts?}}",
+  "@deleteShiftsTitle": {"placeholders": {"count": {"type": "int"}}},
+  "deleteShiftsBody": "{count, plural, =1{Its own title, color, notes and files will be deleted too.} other{All shifts of this type on this day will be deleted with their notes and files.}}",
+  "@deleteShiftsBody": {"placeholders": {"count": {"type": "int"}}},
   "deleteShiftTypeTitle": "Delete shift type?",
   "deleteShiftTypeBody": "All shifts of this type will also be removed from the calendar.",
 

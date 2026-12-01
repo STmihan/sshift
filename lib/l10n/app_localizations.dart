@@ -404,6 +404,18 @@ abstract class AppLocalizations {
   /// **'Can\'t open the file'**
   String get openFileFailed;
 
+  /// No description provided for @deleteShiftsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Delete shift?} other{Delete shifts?}}'**
+  String deleteShiftsTitle(int count);
+
+  /// No description provided for @deleteShiftsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Its own title, color, notes and files will be deleted too.} other{All shifts of this type on this day will be deleted with their notes and files.}}'**
+  String deleteShiftsBody(int count);
+
   /// No description provided for @deleteShiftTypeTitle.
   ///
   /// In en, this message translates to:

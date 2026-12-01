@@ -34,3 +34,9 @@ scale so that the line height stays inside the item. Nothing changes at scale 1.
 `MonthGrid` keeps its `CellTextMeasurer` between builds (for example when a day popover changes the selected day) while
 the base style, text scaler, direction, bold text and cell width are equal. Sizes are measured lazily: the next smaller
 size is measured only when the previous one breaks a word.
+
+## Paint mode
+
+Tapping a day that already has the selected type removes it at once. A confirmation is shown first when something
+would be lost: the shift has its own title or color, notes or files, or the day has several shifts of that type.
+Changed time, pay or location do not count, because they are copied into a shift when it is created.

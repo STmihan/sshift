@@ -6,7 +6,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/shell/nav_bar_metrics.dart';
 import '../../core/theme/dimensions.dart';
 import '../../core/utils/dates.dart';
+import '../../core/widgets/confirm_delete_dialog.dart';
 import '../../core/widgets/month_picker/month_picker.dart';
+import '../../l10n/app_localizations.dart';
 import '../schedule/day_range.dart';
 import '../schedule/schedule_actions.dart';
 import '../schedule/schedule_providers.dart';
@@ -147,8 +149,18 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     final template = ref.read(templatesByIdProvider)[paint.templateId];
 
     if (template != null) {
-      await ref.read(scheduleActionsProvider).toggleShift(template, day);
+      await ref.read(scheduleActionsProvider).toggleShift(template, day, confirmRemoval: _confirmRemoval);
     }
+  }
+
+  Future<bool> _confirmRemoval(int count) async {
+    if (!mounted) {
+      return false;
+    }
+
+    final l = AppLocalizations.of(context);
+
+    return confirmDelete(context, title: l.deleteShiftsTitle(count), body: l.deleteShiftsBody(count));
   }
 
   void _togglePaint() {

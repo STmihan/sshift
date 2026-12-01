@@ -185,6 +185,28 @@ class AppLocalizationsRu extends AppLocalizations {
   String get openFileFailed => 'Не удалось открыть файл';
 
   @override
+  String deleteShiftsTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Удалить смены?',
+      one: 'Удалить смену?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deleteShiftsBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Удалятся все смены этого типа за этот день вместе с заметками и файлами.',
+      one: 'Вместе с ней удалятся её название, цвет, заметки и файлы.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get deleteShiftTypeTitle => 'Удалить тип смены?';
 
   @override
