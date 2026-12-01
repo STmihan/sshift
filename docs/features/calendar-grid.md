@@ -1,5 +1,12 @@
 # Calendar grid
 
+## Shift title and color
+
+A shift looks like its type unless it has its own `title` or `color` (nullable columns of `shifts`, schema v6).
+`ShiftAppearance.of` resolves both for the grid, the day popover, the shift sheet and reminders. A shift with its own
+title uses the initials of that title as the icon. An empty value or a value equal to the type is saved as `null`, so
+the shift follows the type again. Reports stay grouped by type and use the title and color of the type.
+
 ## How a day is filled
 
 Week heights are calculated from the minimal items only (`dayItemsFor`, `fillWeekHeights`) and do not depend on text.

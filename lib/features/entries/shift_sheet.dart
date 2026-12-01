@@ -4,20 +4,23 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/logger.dart';
-import '../../core/theme/shift_colors.dart';
 import '../../core/theme/theme_context.dart';
 import '../../core/utils/formatters.dart';
 import '../../core/widgets/app_sheet.dart';
+import '../../core/widgets/inline_text_field.dart';
 import '../../core/widgets/shift_avatar.dart';
 import '../../data/data_providers.dart';
 import '../../domain/models/attachment_owner.dart';
 import '../../domain/models/pay.dart';
 import '../../domain/models/shift.dart';
+import '../../domain/models/shift_template.dart';
 import '../../l10n/app_localizations.dart';
 import '../reminders/reminder_permission.dart';
+import '../schedule/shift_appearance.dart';
 import '../settings/settings_controller.dart';
 import '../templates/templates_providers.dart';
 import 'widgets/attachments/attachments_section.dart';
+import 'widgets/color_field.dart';
 import 'widgets/entry_sheet_header.dart';
 import 'widgets/entry_sheet_layout.dart';
 import 'widgets/notes_card.dart';
@@ -42,9 +45,12 @@ class ShiftSheet extends ConsumerStatefulWidget {
 
 class _ShiftSheetState extends ConsumerState<ShiftSheet> {
   late Shift _draft = widget.shift;
+  late final _title = TextEditingController(text: widget.shift.title ?? _template?.title);
   late final _notes = TextEditingController(text: widget.shift.notes);
   late final _location = TextEditingController(text: widget.shift.location);
   List<Pay> _suggestions = const [];
+
+  ShiftTemplate? get _template => ref.read(templatesByIdProvider)[_draft.templateId];
 
   @override
   void initState() {
@@ -54,6 +60,7 @@ class _ShiftSheetState extends ConsumerState<ShiftSheet> {
 
   @override
   void dispose() {
+    _title.dispose();
     _notes.dispose();
     _location.dispose();
     super.dispose();
@@ -71,8 +78,19 @@ class _ShiftSheetState extends ConsumerState<ShiftSheet> {
     setState(() => _draft = change(_draft));
   }
 
+  Shift _withOwnAppearance(Shift shift) {
+    final title = _title.text.trim();
+    final template = _template;
+    final templateTitle = template?.title.trim();
+
+    return shift.copyWith(
+      title: () => title.isEmpty || title == templateTitle ? null : title,
+      color: () => shift.color == template?.color ? null : shift.color,
+    );
+  }
+
   Future<void> _save() async {
-    final shift = _draft.copyWith(
+    final shift = _withOwnAppearance(_draft).copyWith(
       notes: _notes.text.trim(),
       location: _location.text.trim(),
       updatedAt: DateTime.now(),
@@ -99,16 +117,16 @@ class _ShiftSheetState extends ConsumerState<ShiftSheet> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final currency = ref.watch(settingsProvider.select((s) => s.currency));
-    final template = ref.watch(templatesByIdProvider)[_draft.templateId];
-    final color = template?.color ?? fallbackShiftColor;
-    final tint = context.tint(color);
+    final templates = ref.watch(templatesByIdProvider);
+    final appearance = ShiftAppearance.of(_withOwnAppearance(_draft), templates);
+    final tint = context.tint(appearance.color);
 
     return EntrySheetLayout(
       header: EntrySheetHeader(
         color: tint.strong,
         foreground: tint.text,
-        leading: ShiftAvatar(icon: template?.icon ?? '', color: color, size: 40),
-        title: template?.title ?? l.shift,
+        leading: ShiftAvatar(icon: appearance.icon, color: appearance.color, size: 40),
+        title: appearance.title ?? l.shift,
         subtitle: formatDayHeader(context, _draft.day),
         badge: formatDuration(context, _draft.workedMinutes),
       ),
@@ -116,6 +134,17 @@ class _ShiftSheetState extends ConsumerState<ShiftSheet> {
       onSave: _save,
       children: [
         TimeFields(
+          leading: [
+            InlineTextField(
+              controller: _title,
+              hint: templates[_draft.templateId]?.title ?? l.title,
+              onChanged: (_) => setState(() {}),
+            ),
+            ColorField(
+              selected: appearance.color,
+              onChanged: (color) => _edit((s) => s.copyWith(color: () => color)),
+            ),
+          ],
           allDay: _draft.allDay,
           startMinute: _draft.startMinute,
           endMinute: _draft.endMinute,

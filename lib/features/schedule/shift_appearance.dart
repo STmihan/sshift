@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../../core/theme/shift_colors.dart';
+import '../../core/utils/initials.dart';
 import '../../domain/models/shift.dart';
 import '../../domain/models/shift_template.dart';
 
@@ -10,11 +11,12 @@ class ShiftAppearance {
 
   factory ShiftAppearance.of(Shift shift, Map<String, ShiftTemplate> templates) {
     final template = templates[shift.templateId];
+    final title = shift.title;
 
     return ShiftAppearance(
-      title: template?.title,
-      icon: template?.icon ?? '',
-      color: template?.color ?? fallbackShiftColor,
+      title: title ?? template?.title,
+      icon: title == null ? template?.icon ?? '' : initialsOf(title),
+      color: shift.color ?? template?.color ?? fallbackShiftColor,
     );
   }
 
